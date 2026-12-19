@@ -1,0 +1,59 @@
+<div align="center">
+
+<img src="icone.png" width="120" alt="Logo do Feedora: um balão de post usando um chapéu fedora">
+
+# Feedora
+
+### Criador de frases para os seus feeds
+
+Escreva a frase, escolha a cor e gere a imagem pronta para postar.<br>
+Direto no navegador do celular, sem instalar nada e sem criar conta.
+
+<a href="https://oliveiracarlosadv.github.io/Feedora/"><img src="docs/botao.svg" width="280" alt="Abrir o Feedora"></a>
+
+**Link direto:** https://oliveiracarlosadv.github.io/Feedora/
+
+<br>
+
+<img src="docs/telas.png" width="720" alt="Telas do Feedora: edição do texto e escolha da cor do fundo">
+
+</div>
+
+## O que dá para fazer
+
+| | |
+|---|---|
+| **Texto** | Escreva, edite e destaque trechos em negrito. A letra se ajusta para caber na imagem. |
+| **Cores** | 12 cores de fundo prontas ou qualquer outra. A cor da letra muda sozinha para continuar legível. |
+| **Formatos** | Quadrado, feed 4:5 e story. |
+| **Perfil** | Nome, usuário, foto com zoom e posição, e selo opcional. |
+| **Posts salvos** | Reabra, edite, duplique ou exclua quando quiser. |
+
+## Como usar
+
+1. Abra o [Feedora](https://oliveiracarlosadv.github.io/Feedora/) no celular.
+2. Em **Perfil**, coloque sua foto, seu nome e seu usuário.
+3. Em **Texto**, escreva a frase. Para negrito, use o botão ou escreva `*entre asteriscos*`.
+4. Em **Visual**, escolha a cor, o formato e a posição.
+5. Toque em **Postar** para compartilhar ou em **Baixar** para salvar a imagem.
+
+Para abrir como aplicativo, use **Adicionar à Tela de Início** no menu do navegador.
+
+## Privacidade
+
+Sua foto, seu perfil e seus posts ficam só no navegador do seu aparelho. O Feedora não tem servidor próprio nem cadastro. A página carrega apenas a fonte Figtree do Google Fonts. Se você limpar os dados do navegador, os posts salvos são apagados.
+
+## Sobre o selo
+
+O selo é apenas um elemento visual da imagem e não comprova verificação em nenhuma rede social. Use-o somente se o seu perfil for verificado.
+
+## Para quem desenvolve
+
+O app inteiro está em [`index.html`](index.html): HTML, CSS e JavaScript puros, sem dependências nem etapa de build. Baixe o arquivo e abra no navegador.
+
+<div align="center">
+<br>
+
+**[Abrir o Feedora](https://oliveiracarlosadv.github.io/Feedora/)**
+
+</div>
