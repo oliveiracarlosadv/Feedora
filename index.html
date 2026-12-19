@@ -140,6 +140,7 @@ dialog .row button{flex:1}
   <label class="check"><input type="checkbox" id="selo"> Mostrar selo de verificado</label>
   <small>O perfil e os posts ficam guardados só neste navegador.</small>
   <button id="como">Salvar o Feedora no celular</button>
+  <small>Criado por Carlos Alexandre Albuquerque Oliveira, da Lex Tecnologias.</small>
  </section>
 
  <section id="p-posts" role="tabpanel" aria-labelledby="t-posts" hidden>
@@ -197,8 +198,8 @@ const post = () => S.posts.find(p => p.id === S.cur) || S.posts[0];
 
 function write() {
   clearTimeout(saveT); saveT = 0;
-  try { localStorage.setItem(KEY, JSON.stringify(S)); }
-  catch { toast('Não foi possível guardar neste navegador.'); }
+  try { localStorage.setItem(KEY, JSON.stringify(S)); navigator.storage?.persist?.().catch(() => {}); return true; }
+  catch { toast('Não foi possível guardar neste navegador.'); return false; }
 }
 function changed() { clearTimeout(saveT); saveT = setTimeout(write, 300); paint(); }
 function paint() { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } }
@@ -437,6 +438,22 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; 
 addEventListener('appinstalled', () => { install = null; $('now').hidden = true; $('splash').close(); toast('Feedora instalado.'); });
 $('now').onclick = async () => { const e = install; install = null; $('now').hidden = true; if (e) await e.prompt(); };
 
+/* ---------- atualização ---------- */
+// Ao abrir ou voltar ao app, compara a data da página aberta com a do site e recarrega se houver versão nova.
+async function update() {
+  if (window.claude || !location.protocol.startsWith('http') || $('dlg').open) return;
+  try {
+    const r = await fetch(location.pathname, {method:'HEAD', cache:'no-store'});
+    const live = Date.parse(r.headers.get('last-modified'));
+    if (!r.ok || !(live > Date.parse(document.lastModified)) || sessionStorage.getItem('feedora.versao') === String(live)) return;
+    await fetch(location.pathname, {cache:'reload'});
+    if ($('dlg').open || (saveT && !write())) return;
+    sessionStorage.setItem('feedora.versao', live);
+    location.reload();
+  } catch {}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') update(); });
+
 addEventListener('pagehide', () => saveT && write());
 
 /* ---------- início ---------- */
@@ -450,6 +467,7 @@ function start(d) {
   let seen = !!S.me.foto || S.me.nome !== 'Seu Nome'; try { seen ||= !!localStorage.getItem('feedora.visto'); } catch {}
   $('como').hidden = !!(window.claude || standalone);
   if (!seen && !window.claude && !standalone) welcome();
+  update();
 }
 if (window.claude) { $('go').textContent = 'Gerar imagem'; $('sobre').hidden = true; }
 window.claude?.use?.('downloads').then(d => { downloads = d; }, () => {});

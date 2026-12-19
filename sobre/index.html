@@ -58,6 +58,9 @@ ol{list-style:none;padding:0;display:grid;gap:44px 28px;margin-top:40px}
 ol img{display:block;width:100%;height:auto;aspect-ratio:585/1080;border:1px solid var(--line);border-radius:22px;margin-bottom:18px}
 li h3 b{color:light-dark(var(--blue),#78a9ff);margin-right:6px}
 li p{color:var(--soft);margin-top:6px}
+#criador{background:light-dark(#e9f0fd,#14213a);padding-block:72px}
+#criador .w{display:grid;gap:28px}
+#criador p{font-size:19px;max-width:36em}#criador p+p{margin-top:16px}
 #duvidas{border-top:1px solid var(--line);padding-block:72px}
 #duvidas .w{display:grid;gap:28px}
 details{border-bottom:1px solid var(--line)}
@@ -71,7 +74,7 @@ details p{color:var(--soft);padding-bottom:18px;max-width:40em}
 @media(min-width:560px){ol{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){
  .hero{grid-template-columns:1.15fr 1fr;align-items:center;padding-block:40px 110px}
- #sobre .w,#duvidas .w{grid-template-columns:1fr 1.4fr;gap:60px}
+ #sobre .w,#criador .w,#duvidas .w{grid-template-columns:1fr 1.4fr;gap:60px}
  ol{grid-template-columns:repeat(4,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -118,12 +121,21 @@ details p{color:var(--soft);padding-bottom:18px;max-width:40em}
  </ol>
 </div></section>
 
+<section id="criador"><div class="w">
+ <h2>Quem criou</h2>
+ <div>
+  <p><b>Carlos Alexandre Albuquerque Oliveira</b> é advogado em Belém (PA) e fundador da Lex Tecnologias, que cria ferramentas simples, gratuitas e abertas.</p>
+  <p>O Feedora segue a mesma ideia: abrir, usar e pronto, com os seus dados no seu aparelho.</p>
+ </div>
+</div></section>
+
 <section id="duvidas"><div class="w">
  <h2>Dúvidas comuns</h2>
  <div>
   <details open><summary>Minha foto vai para algum servidor?</summary><p>Não pelo Feedora. Foto, perfil e posts ficam só no navegador do seu aparelho. A imagem sai dele quando você compartilha.</p></details>
   <details><summary>Posso editar um post depois?</summary><p>Sim. Tudo é salvo sozinho na aba Posts, onde você reabre, duplica ou exclui.</p></details>
   <details><summary>Meus posts aparecem em outro aparelho?</summary><p>Não. E, se você limpar os dados do navegador, eles são apagados.</p></details>
+  <details><summary>Preciso atualizar o aplicativo?</summary><p>Não. Com internet, ele busca a versão mais nova sempre que você abre. Seu perfil e seus posts continuam salvos.</p></details>
   <details><summary>Ele publica sozinho no Instagram?</summary><p>Não. O Feedora entrega a imagem e você conclui a publicação na rede social.</p></details>
   <details><summary>Como deixo na tela inicial do celular?</summary><p>Na primeira visita, o Feedora mostra o passo a passo para iPhone e Android. Para ver de novo, abra a aba Perfil e toque em Salvar o Feedora no celular.</p></details>
   <details><summary>O selo significa que o perfil é verificado?</summary><p>Não. Ele é só um desenho na imagem, que você liga ou desliga. Use apenas se o seu perfil for verificado.</p></details>
@@ -134,7 +146,7 @@ details p{color:var(--soft);padding-bottom:18px;max-width:40em}
 <footer id="fim"><div class="w">
  <h2>Qual é a frase de hoje?</h2>
  <a class="btn" href="../">Abrir o Feedora</a>
- <small><a href="https://github.com/oliveiracarlosadv/Feedora/blob/main/docs/DOCUMENTACAO.md">Documentação</a><a href="https://github.com/oliveiracarlosadv/Feedora">Código no GitHub</a></small>
+ <small><span style="flex-basis:100%">Feedora, por Lex Tecnologias</span><a href="https://github.com/oliveiracarlosadv/Feedora/blob/main/docs/DOCUMENTACAO.md">Documentação</a><a href="https://github.com/oliveiracarlosadv/Feedora">Código no GitHub</a></small>
 </div></footer>
 </body>
 </html>

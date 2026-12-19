@@ -58,6 +58,10 @@ A tela de boas-vindas aparece na primeira visita. Para rever, abra **Perfil** e 
 
 No iPhone, o aplicativo salvo guarda os dados separados do Safari. Salve antes de preencher o perfil. O app precisa de internet para abrir.
 
+### Atualizações
+
+Ao abrir o app, ou ao voltar para ele, o Feedora verifica se há versão nova no site e recarrega sozinho. Isso não mexe no perfil nem nos posts. Sem internet, a verificação é ignorada.
+
 ## Perguntas frequentes
 
 **Preciso criar conta?** Não.
@@ -92,6 +96,8 @@ Principais funções do código:
 | `layout` | Quebra as linhas e verifica se o texto cabe |
 | `draw` | Desenha o post no `<canvas>`, que é a própria prévia e a imagem final |
 | `write` | Salva os dados no navegador |
+| `update` | Compara a data da página com a do site (`Last-Modified`) e recarrega se houver versão nova |
+| `welcome` | Abre a tela de boas-vindas |
 | `share` e `download` | Compartilham ou baixam o PNG |
 
 Os dados ficam no `localStorage`, na chave `kuatiara.v1` (um nome anterior do projeto). Não mude essa chave: quem já usa o app perderia os posts salvos. A estrutura é:

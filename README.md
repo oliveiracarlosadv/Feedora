@@ -57,6 +57,14 @@ Sua foto, seu perfil e seus posts ficam só no navegador do seu aparelho. O Feed
 
 O selo é apenas um elemento visual da imagem e não comprova verificação em nenhuma rede social. Use-o somente se o seu perfil for verificado.
 
+## Atualizações
+
+O Feedora busca a versão mais nova sempre que é aberto com internet. Não é preciso reinstalar, e o perfil e os posts continuam salvos no aparelho.
+
+## Quem criou
+
+**Carlos Alexandre Albuquerque Oliveira**, advogado em Belém (PA) e fundador da Lex Tecnologias, que cria ferramentas simples, gratuitas e abertas.
+
 ## Documentação
 
 O [guia completo](docs/DOCUMENTACAO.md) traz o passo a passo, as perguntas frequentes e como alterar ou hospedar o app.
