@@ -1,6 +1,6 @@
 # Documentação do Feedora
 
-[Abrir o Feedora](https://oliveiracarlosadv.github.io/Feedora/) · [Voltar ao README](../README.md)
+[Abrir o Feedora](https://oliveiracarlosadv.github.io/Feedora/) · [Página do Feedora](https://oliveiracarlosadv.github.io/Feedora/sobre/) · [Voltar ao README](../README.md)
 
 - [Guia de uso](#guia-de-uso)
 - [Perguntas frequentes](#perguntas-frequentes)
@@ -49,6 +49,15 @@ Tudo é salvo automaticamente. Na aba **Posts** você cria, reabre, duplica e ex
 - **Postar** abre o menu de compartilhar do celular com a imagem. Se o navegador não permitir, a imagem aparece na tela para você segurar o dedo e salvar.
 - **Baixar** salva a imagem em PNG.
 
+### Salvar como aplicativo
+
+A tela de boas-vindas aparece na primeira visita. Para rever, abra **Perfil** e toque em **Salvar o Feedora no celular**.
+
+- **iPhone:** no Safari, toque em **Compartilhar** (se não aparecer, toque antes em **•••**), depois em **Adicionar à Tela de Início** e **Adicionar**.
+- **Android:** no Chrome, toque em **⋮** e em **Adicionar à tela inicial** ou **Instalar app**. Quando o navegador permite, aparece também o botão **Instalar agora**.
+
+No iPhone, o aplicativo salvo guarda os dados separados do Safari. Salve antes de preencher o perfil. O app precisa de internet para abrir.
+
 ## Perguntas frequentes
 
 **Preciso criar conta?** Não.
@@ -68,8 +77,10 @@ O app é um único arquivo, [`index.html`](../index.html), sem dependências de 
 | Arquivo | Para que serve |
 |---|---|
 | `index.html` | O app inteiro |
+| `sobre/` | Página de apresentação, com o sobre e o como usar |
 | `logo.svg` | Logo em vetor |
-| `icone.png` | Ícone para a tela de início |
+| `icone.png` e `icone-192.png` | Ícones do aplicativo |
+| `manifest.webmanifest` | Dados para instalar como aplicativo |
 | `docs/` | Documentação e imagens do README |
 | `.nojekyll` | Faz o GitHub Pages servir os arquivos como estão |
 
@@ -117,4 +128,4 @@ Depois abra `http://127.0.0.1:8000`.
 
 **GitHub Pages:** cada envio para a branch `main` atualiza o site em alguns minutos. Em uma cópia do repositório, ative em **Settings → Pages**, com a branch `main` e a pasta `/ (root)`.
 
-**Outro site:** envie `index.html` e `icone.png` para a mesma pasta. Use https, porque os navegadores só liberam o menu de compartilhar em páginas seguras.
+**Outro site:** envie `index.html`, `manifest.webmanifest`, `icone.png`, `icone-192.png`, `logo.svg` e a pasta `sobre/` para o mesmo lugar. Use https, porque os navegadores só liberam o menu de compartilhar em páginas seguras.

@@ -9,9 +9,11 @@
 Escreva a frase, escolha a cor e gere a imagem pronta para postar.<br>
 Direto no navegador do celular, sem instalar nada e sem criar conta.
 
-<a href="https://oliveiracarlosadv.github.io/Feedora/"><img src="docs/botao.svg" width="280" alt="Abrir o Feedora"></a>
+<a href="https://oliveiracarlosadv.github.io/Feedora/"><img src="docs/botao.svg" width="250" alt="Abrir o Feedora"></a>
+<a href="https://oliveiracarlosadv.github.io/Feedora/sobre/"><img src="docs/botao-pagina.svg" width="250" alt="Conhecer a página do Feedora"></a>
 
-**Link direto:** https://oliveiracarlosadv.github.io/Feedora/
+**App:** https://oliveiracarlosadv.github.io/Feedora/<br>
+**Página:** https://oliveiracarlosadv.github.io/Feedora/sobre/
 
 <br>
 
@@ -45,7 +47,7 @@ O Feedora faz só isso, e faz rápido: você configura o perfil uma vez e, daí 
 4. Em **Visual**, escolha a cor, o formato e a posição.
 5. Toque em **Postar** para compartilhar ou em **Baixar** para salvar a imagem.
 
-Para abrir como aplicativo, use **Adicionar à Tela de Início** no menu do navegador.
+Na primeira visita, uma tela de boas-vindas ensina a salvar o Feedora como aplicativo no iPhone e no Android. Para rever, use **Perfil → Salvar o Feedora no celular**.
 
 ## Privacidade
 

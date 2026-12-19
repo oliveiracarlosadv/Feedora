@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Feedora: sobre e como usar</title>
+<meta name="description" content="Crie posts de texto com sua foto, seu nome e a cor que quiser. Direto no navegador do celular, sem instalar e sem criar conta.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1c62d6">
+<meta property="og:title" content="Feedora: criador de frases para os seus feeds">
+<meta property="og:description" content="Escreva a frase, escolha a cor e gere a imagem pronta para postar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oliveiracarlosadv.github.io/Feedora/sobre/">
+<meta property="og:image" content="https://oliveiracarlosadv.github.io/Feedora/docs/telas.png">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icone.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--blue:#1c62d6;--yel:#ffd43b;--navy:#0b1830;--bg:light-dark(#fff,#0d1015);--ink:light-dark(#0b0d11,#f3f5f8);--soft:light-dark(#4d5560,#aab2be);--line:light-dark(#d5dae2,#313843)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding:0 20px}
+h1,h2,h3,p,ol,figure{margin:0}
+h1{font-size:clamp(40px,7.5vw,68px);line-height:1.03;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:21px;line-height:1.25}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:14px;background:var(--yel);color:var(--navy);font-weight:800;font-size:18px;text-decoration:none}
+.btn:hover{background:#ffdf6b}
+#top{background:var(--blue);color:#fff;overflow:clip}
+nav{display:flex;align-items:center;gap:22px;min-height:72px}
+nav strong{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;margin-right:auto}
+nav img{width:40px;height:40px;border-radius:9px;box-shadow:0 0 0 1px #fff6}
+nav a{font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav a:hover{text-decoration:underline}
+.hero{display:grid;gap:56px;padding-block:36px 72px}
+.hero p{font-size:20px;line-height:1.5;margin:20px 0 28px;max-width:30em}
+.pic{position:relative;width:min(100%,400px);margin:70px auto 0}
+.card{border-radius:8px;padding:9%;aspect-ratio:1;color:#0a0a0a;background:#fff}
+.card.back{position:absolute;inset:0}
+.b1{background:var(--yel);transform:rotate(9deg) translate(7%,3%)}
+.b2{background:var(--navy);transform:rotate(-8deg) translate(-6%,4%)}
+.card.front{position:relative}
+.who{display:flex;gap:12px;align-items:center;line-height:1.25}
+.who svg{width:60px;flex:none}
+.who b{font-size:20px;font-weight:600;display:block}.who span{color:#5b6068}
+.card q{display:block;quotes:none;font-size:clamp(27px,7.6vw,34px);line-height:1.28;margin-top:26px}
+.hat{position:absolute;width:62%;left:-13%;top:-27%;transform:rotate(-10deg);z-index:1}
+#sobre{background:var(--yel);color:var(--navy);padding-block:72px}
+#sobre .w{display:grid;gap:28px}
+#sobre p+p{margin-top:16px}
+#sobre p{font-size:19px;max-width:36em}
+#como{padding-block:76px}
+#como>.w>p{color:var(--soft);margin-top:12px;max-width:38em}
+ol{list-style:none;padding:0;display:grid;gap:44px 28px;margin-top:40px}
+ol img{display:block;width:100%;height:auto;aspect-ratio:585/1080;border:1px solid var(--line);border-radius:22px;margin-bottom:18px}
+li h3 b{color:light-dark(var(--blue),#78a9ff);margin-right:6px}
+li p{color:var(--soft);margin-top:6px}
+#duvidas{border-top:1px solid var(--line);padding-block:72px}
+#duvidas .w{display:grid;gap:28px}
+details{border-bottom:1px solid var(--line)}
+summary{font-weight:600;font-size:19px;padding:16px 0;cursor:pointer}
+details p{color:var(--soft);padding-bottom:18px;max-width:40em}
+#fim{background:var(--navy);color:#fff;padding-block:72px 36px;text-align:center}
+#fim .btn{margin-top:26px}
+#fim small{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;font-size:15px;margin-top:60px}
+#fim small a{min-height:44px;display:flex;align-items:center}
+@media(max-width:559px){.pic{width:84%}nav a.opt{display:none}.hero .btn,#fim .btn{width:100%}ol{max-width:340px;margin-inline:auto}}
+@media(min-width:560px){ol{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){
+ .hero{grid-template-columns:1.15fr 1fr;align-items:center;padding-block:40px 110px}
+ #sobre .w,#duvidas .w{grid-template-columns:1fr 1.4fr;gap:60px}
+ ol{grid-template-columns:repeat(4,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="top"><div class="w">
+ <nav aria-label="Principal"><strong><img src="../logo.svg" alt="">Feedora</strong><a class="opt" href="#sobre">Sobre</a><a href="#como">Como usar</a><a class="opt" href="#duvidas">Dúvidas</a></nav>
+ <div class="hero">
+  <div>
+   <h1>Sua frase pronta para o feed</h1>
+   <p>Escreva, escolha a cor e gere a imagem. Direto no navegador do celular, sem instalar e sem criar conta.</p>
+   <a class="btn" href="../">Abrir o Feedora</a>
+  </div>
+  <div class="pic" role="img" aria-label="Exemplo de post criado no Feedora, usando um chapéu fedora">
+   <div class="card back b2"></div><div class="card back b1"></div>
+   <svg class="hat" viewBox="36 50 440 232" aria-hidden="true"><path d="M146 214c4-62 16-124 50-142 24-12 40 8 62 8s40-20 64-8c34 18 44 80 48 142z" fill="#0b1830"/><path d="M149 178q107 30 216 0l6 40q-113 34-226 0z" fill="#ffd43b"/><path d="M52 196c40 14 70 18 98 18q106 24 216 0c28 0 56-4 94-18 10-3 16 8 8 16-44 44-122 62-212 62S88 256 44 212c-8-8-2-19 8-16z" fill="#0b1830"/></svg>
+   <div class="card front">
+    <div class="who"><svg viewBox="0 0 60 60"><clipPath id="c"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#c)"><path fill="#d9d9d9" d="M0 0h60v60H0z"/><g fill="#6f6f6f"><circle cx="30" cy="23" r="11.5"/><ellipse cx="30" cy="58" rx="22" ry="19"/></g></g></svg><div><b>Seu Nome</b><span>@seuusuario</span></div></div>
+    <q><b>Ideia boa</b> não se guarda. <b>Se publica.</b></q>
+   </div>
+  </div>
+ </div>
+</div></div>
+
+<main>
+<section id="sobre"><div class="w">
+ <h2>Um post simples não deveria dar trabalho</h2>
+ <div>
+  <p>O post de texto com foto, nome e fundo liso parece fácil. Mas montar um do zero pede alinhar, medir, ajustar a letra e exportar, toda vez.</p>
+  <p>O Feedora faz só isso, e faz rápido. Você configura o perfil uma vez e, daí em diante, só escreve.</p>
+  <p>O nome junta <i>feed</i> com <i>fedora</i>, o chapéu. Por isso o logo é um balão de post de chapéu.</p>
+ </div>
+</div></section>
+
+<section id="como"><div class="w">
+ <h2>Como usar</h2>
+ <p>O perfil você preenche uma vez só. Nos próximos posts, comece direto pelo texto.</p>
+ <ol>
+  <li><img src="perfil.png" width="585" height="1080" loading="lazy" alt="Aba Perfil, com foto, nome e usuário"><h3><b>1.</b>Monte seu perfil</h3><p>Escolha a foto, ajuste o zoom e preencha nome e usuário.</p></li>
+  <li><img src="texto.png" width="585" height="1080" loading="lazy" alt="Aba Texto, com a frase e o botão Negrito"><h3><b>2.</b>Escreva a frase</h3><p>Para destacar, selecione um trecho e toque em Negrito. A letra se ajusta para caber.</p></li>
+  <li><img src="visual.png" width="585" height="1080" loading="lazy" alt="Aba Visual, com as cores de fundo"><h3><b>3.</b>Escolha o visual</h3><p>Defina a cor do fundo, a posição e o formato: quadrado, feed 4:5 ou story.</p></li>
+  <li><img src="postar.png" width="585" height="1080" loading="lazy" alt="Imagem pronta, com o botão Baixar"><h3><b>4.</b>Poste ou baixe</h3><p>Postar abre o compartilhamento do celular. Se ele não abrir, salve a imagem nesta tela.</p></li>
+ </ol>
+</div></section>
+
+<section id="duvidas"><div class="w">
+ <h2>Dúvidas comuns</h2>
+ <div>
+  <details open><summary>Minha foto vai para algum servidor?</summary><p>Não pelo Feedora. Foto, perfil e posts ficam só no navegador do seu aparelho. A imagem sai dele quando você compartilha.</p></details>
+  <details><summary>Posso editar um post depois?</summary><p>Sim. Tudo é salvo sozinho na aba Posts, onde você reabre, duplica ou exclui.</p></details>
+  <details><summary>Meus posts aparecem em outro aparelho?</summary><p>Não. E, se você limpar os dados do navegador, eles são apagados.</p></details>
+  <details><summary>Ele publica sozinho no Instagram?</summary><p>Não. O Feedora entrega a imagem e você conclui a publicação na rede social.</p></details>
+  <details><summary>Como deixo na tela inicial do celular?</summary><p>Na primeira visita, o Feedora mostra o passo a passo para iPhone e Android. Para ver de novo, abra a aba Perfil e toque em Salvar o Feedora no celular.</p></details>
+  <details><summary>O selo significa que o perfil é verificado?</summary><p>Não. Ele é só um desenho na imagem, que você liga ou desliga. Use apenas se o seu perfil for verificado.</p></details>
+ </div>
+</div></section>
+</main>
+
+<footer id="fim"><div class="w">
+ <h2>Qual é a frase de hoje?</h2>
+ <a class="btn" href="../">Abrir o Feedora</a>
+ <small><a href="https://github.com/oliveiracarlosadv/Feedora/blob/main/docs/DOCUMENTACAO.md">Documentação</a><a href="https://github.com/oliveiracarlosadv/Feedora">Código no GitHub</a></small>
+</div></footer>
+</body>
+</html>

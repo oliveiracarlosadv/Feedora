@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Feedora">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 fill=%22%231c62d6%22/%3E%3Cpath d=%22M146 236h220a44 44 0 0 1 44 44v92a44 44 0 0 1-44 44H236l-66 56v-56h-24a44 44 0 0 1-44-44v-92a44 44 0 0 1 44-44z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M164 318h184M164 364h112%22 stroke=%22%231c62d6%22 stroke-width=%2224%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22rotate%28-7 256 200%29%22%3E%3Cpath d=%22M146 214c4-62 16-124 50-142 24-12 40 8 62 8s40-20 64-8c34 18 44 80 48 142z%22 fill=%22%230b1830%22/%3E%3Cpath d=%22M149 178q107 30 216 0l6 40q-113 34-226 0z%22 fill=%22%23ffd43b%22/%3E%3Cpath d=%22M52 196c40 14 70 18 98 18q106 24 216 0c28 0 56-4 94-18 10-3 16 8 8 16-44 44-122 62-212 62S88 256 44 212c-8-8-2-19 8-16z%22 fill=%22%230b1830%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icone.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
@@ -26,6 +27,7 @@ button.main{background:var(--act);color:var(--on);border-color:transparent}
 #cv{display:block;max-width:100%;max-height:38svh;width:auto;height:auto;border-radius:4px;box-shadow:0 0 0 2px #fff8}
 header{display:flex;align-items:center;gap:10px;padding:10px 16px 2px;background:var(--stage);color:#fff}
 header svg{width:38px;height:38px;border-radius:9px;box-shadow:0 0 0 1px #fff6}
+#sobre{margin-left:auto;color:#fff;font-weight:600;min-height:38px;display:flex;align-items:center;padding:0 4px}#sobre:focus-visible{outline-color:#fff}
 h1{margin:0;font-size:22px;font-weight:800;line-height:1}
 #side{padding:0 16px 104px;max-width:620px;margin:auto}
 #tabs{display:grid;grid-template-columns:repeat(4,1fr);margin:0 -16px 18px;border-bottom:1px solid var(--line)}
@@ -69,8 +71,24 @@ dialog p{margin:0 0 14px}
 dialog .row button{flex:1}
 #toast{position:fixed;z-index:4;left:16px;right:16px;bottom:84px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 16px;display:flex;align-items:center;justify-content:space-between;min-height:48px}
 #toast button{background:none;border:0;text-decoration:underline}
+#splash{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:var(--stage);color:#fff;padding:28px 20px;overflow:auto}
+#splash>div{max-width:420px;min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:18px}
+#splash svg{width:104px;height:104px;border-radius:24px;box-shadow:0 0 0 1px #fff6}
+#splash h2{margin:0;font-size:36px;line-height:1.05;font-weight:800}
+#splash p{margin:0;font-size:17px}
+#inst{background:light-dark(#fff,#0d1015);color:var(--ink);border-radius:18px;padding:18px;display:grid;gap:14px}
+#inst h3{margin:0;font-size:19px;line-height:1.25}
+#inst ol{margin:0;padding-left:22px;display:grid;gap:8px}
+#inst li{display:list-item;padding:0;border:0}
+#inst li::marker{font-weight:800;color:var(--act)}
+#inst p{font-size:15px;color:var(--soft)}
+.sys{display:grid;grid-template-columns:1fr 1fr;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:3px}
+.sys button{border:0;background:none;border-radius:9px;color:var(--soft)}
+.sys button[aria-pressed=true]{background:var(--act);color:var(--on)}
+#start{min-height:56px;border:0;background:#ffd43b;color:#0b1830;font-weight:800;font-size:18px}
+#splash :focus-visible{outline-color:#ffd43b}
 @media(min-width:900px){
- header{position:absolute;z-index:3;top:14px;left:20px;padding:0;background:none}
+ header{position:absolute;z-index:3;top:14px;left:20px;right:460px;padding:0;background:none}
  main{display:grid;grid-template-columns:1fr 440px;min-height:100vh}
  #stage{height:100vh;padding:72px 40px 40px}#cv{max-height:calc(100vh - 112px)}
  #side{width:100%;padding:0 24px 104px}#tabs{margin-inline:-24px}
@@ -79,7 +97,7 @@ dialog .row button{flex:1}
 </style>
 </head>
 <body>
-<header><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1c62d6"/><path d="M146 236h220a44 44 0 0 1 44 44v92a44 44 0 0 1-44 44H236l-66 56v-56h-24a44 44 0 0 1-44-44v-92a44 44 0 0 1 44-44z" fill="#fff"/><path d="M164 318h184M164 364h112" stroke="#1c62d6" stroke-width="24" stroke-linecap="round"/><g transform="rotate(-7 256 200)"><path d="M146 214c4-62 16-124 50-142 24-12 40 8 62 8s40-20 64-8c34 18 44 80 48 142z" fill="#0b1830"/><path d="M149 178q107 30 216 0l6 40q-113 34-226 0z" fill="#ffd43b"/><path d="M52 196c40 14 70 18 98 18q106 24 216 0c28 0 56-4 94-18 10-3 16 8 8 16-44 44-122 62-212 62S88 256 44 212c-8-8-2-19 8-16z" fill="#0b1830"/></g></svg><h1>Feedora</h1></header>
+<header><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1c62d6"/><path d="M146 236h220a44 44 0 0 1 44 44v92a44 44 0 0 1-44 44H236l-66 56v-56h-24a44 44 0 0 1-44-44v-92a44 44 0 0 1 44-44z" fill="#fff"/><path d="M164 318h184M164 364h112" stroke="#1c62d6" stroke-width="24" stroke-linecap="round"/><g transform="rotate(-7 256 200)"><path d="M146 214c4-62 16-124 50-142 24-12 40 8 62 8s40-20 64-8c34 18 44 80 48 142z" fill="#0b1830"/><path d="M149 178q107 30 216 0l6 40q-113 34-226 0z" fill="#ffd43b"/><path d="M52 196c40 14 70 18 98 18q106 24 216 0c28 0 56-4 94-18 10-3 16 8 8 16-44 44-122 62-212 62S88 256 44 212c-8-8-2-19 8-16z" fill="#0b1830"/></g></svg><h1>Feedora</h1><a id="sobre" href="sobre/">Como usar</a></header>
 <main>
 <div id="stage"><canvas id="cv" width="1080" height="1080" role="img" aria-label="Prévia do post"></canvas></div>
 <div id="side">
@@ -121,6 +139,7 @@ dialog .row button{flex:1}
   <div><label for="user">Usuário</label><input type="text" id="user" maxlength="40" autocapitalize="none" autocomplete="off" spellcheck="false"></div>
   <label class="check"><input type="checkbox" id="selo"> Mostrar selo de verificado</label>
   <small>O perfil e os posts ficam guardados só neste navegador.</small>
+  <button id="como">Salvar o Feedora no celular</button>
  </section>
 
  <section id="p-posts" role="tabpanel" aria-labelledby="t-posts" hidden>
@@ -135,6 +154,31 @@ dialog .row button{flex:1}
  <img id="out" alt="Imagem do post">
  <p>Segure o dedo na imagem para salvar ou compartilhar, ou use o botão Baixar. Depois é só escolher a imagem no Instagram.</p>
  <div class="row"><button id="close">Voltar</button><button id="dl2" class="main">Baixar</button></div>
+</dialog>
+
+<dialog id="splash" aria-labelledby="ola">
+ <div>
+  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1c62d6"/><path d="M146 236h220a44 44 0 0 1 44 44v92a44 44 0 0 1-44 44H236l-66 56v-56h-24a44 44 0 0 1-44-44v-92a44 44 0 0 1 44-44z" fill="#fff"/><path d="M164 318h184M164 364h112" stroke="#1c62d6" stroke-width="24" stroke-linecap="round"/><g transform="rotate(-7 256 200)"><path d="M146 214c4-62 16-124 50-142 24-12 40 8 62 8s40-20 64-8c34 18 44 80 48 142z" fill="#0b1830"/><path d="M149 178q107 30 216 0l6 40q-113 34-226 0z" fill="#ffd43b"/><path d="M52 196c40 14 70 18 98 18q106 24 216 0c28 0 56-4 94-18 10-3 16 8 8 16-44 44-122 62-212 62S88 256 44 212c-8-8-2-19 8-16z" fill="#0b1830"/></g></svg>
+  <h2 id="ola" tabindex="-1" autofocus style="outline:0">Boas-vindas ao Feedora</h2>
+  <p>Escreva a frase, escolha a cor e gere a imagem pronta para postar.</p>
+  <div id="inst">
+   <h3>Salve como aplicativo no celular</h3>
+   <button id="now" class="main" hidden>Instalar agora</button>
+   <div class="sys"><button data-s="ios">iPhone</button><button data-s="and">Android</button></div>
+   <ol id="s-ios">
+    <li>Abra esta página no <b>Safari</b>.</li>
+    <li>Toque em <b>Compartilhar</b>, o quadrado com a seta para cima. Se não aparecer, toque antes em <b>•••</b>.</li>
+    <li>Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.</li>
+   </ol>
+   <ol id="s-and">
+    <li>Abra esta página no <b>Chrome</b>.</li>
+    <li>Toque no menu <b>⋮</b>, no canto de cima.</li>
+    <li>Escolha <b>Adicionar à tela inicial</b> ou <b>Instalar app</b> e confirme.</li>
+   </ol>
+   <p id="n-ios">Salve antes de preencher seu perfil: no iPhone, o aplicativo não traz o que foi digitado no Safari.</p>
+  </div>
+  <button id="start">Começar</button>
+ </div>
 </dialog>
 
 <script>
@@ -152,7 +196,7 @@ const cv = $('cv'), g = cv.getContext('2d');
 const post = () => S.posts.find(p => p.id === S.cur) || S.posts[0];
 
 function write() {
-  clearTimeout(saveT);
+  clearTimeout(saveT); saveT = 0;
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
   catch { toast('Não foi possível guardar neste navegador.'); }
 }
@@ -376,17 +420,38 @@ $('novo').onclick = () => { const p = newPost('', post()); S.posts.unshift(p); S
 $('dl').onclick = $('dl2').onclick = download;
 $('go').onclick = share;
 $('close').onclick = () => $('dlg').close();
-addEventListener('pagehide', () => S && write());
+
+/* ---------- boas-vindas e instalação ---------- */
+let install = null;
+const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+function system(v) {
+  document.querySelectorAll('.sys button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === v));
+  $('s-ios').hidden = $('n-ios').hidden = v !== 'ios'; $('s-and').hidden = v !== 'and';
+}
+function welcome() { system(/Android/i.test(navigator.userAgent) ? 'and' : 'ios'); $('splash').showModal(); $('splash').scrollTop = 0; }
+document.querySelector('.sys').onclick = e => { if (e.target.dataset.s) system(e.target.dataset.s); };
+$('como').onclick = welcome;
+$('start').onclick = () => $('splash').close();
+$('splash').onclose = () => { try { localStorage.setItem('feedora.visto', '1'); } catch {} };
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; $('now').hidden = false; });
+addEventListener('appinstalled', () => { install = null; $('now').hidden = true; $('splash').close(); toast('Feedora instalado.'); });
+$('now').onclick = async () => { const e = install; install = null; $('now').hidden = true; if (e) await e.prompt(); };
+
+addEventListener('pagehide', () => saveT && write());
 
 /* ---------- início ---------- */
 function start(d) {
   let saved = d?.posts?.length ? d : null;
   if (!saved) try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
-  S = saved?.posts?.length && saved.me ? saved : initial();
+  const known = !!(saved?.posts?.length && saved.me);
+  S = known ? saved : initial();
   tab('texto'); sync(); loadPhoto(S.me.foto); draw();
   Promise.all([400,600,800].map(w => document.fonts.load(`${w} 40px Figtree`, 'Aç'))).then(paint, () => {});
+  let seen = !!S.me.foto || S.me.nome !== 'Seu Nome'; try { seen ||= !!localStorage.getItem('feedora.visto'); } catch {}
+  $('como').hidden = !!(window.claude || standalone);
+  if (!seen && !window.claude && !standalone) welcome();
 }
-if (window.claude) $('go').textContent = 'Gerar imagem';
+if (window.claude) { $('go').textContent = 'Gerar imagem'; $('sobre').hidden = true; }
 window.claude?.use?.('downloads').then(d => { downloads = d; }, () => {});
 window.claude?.hot?.snapshot?.(() => S);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
