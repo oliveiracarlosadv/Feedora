@@ -1,0 +1,120 @@
+# Documentação do Feedora
+
+[Abrir o Feedora](https://oliveiracarlosadv.github.io/Feedora/) · [Voltar ao README](../README.md)
+
+- [Guia de uso](#guia-de-uso)
+- [Perguntas frequentes](#perguntas-frequentes)
+- [Como funciona por dentro](#como-funciona-por-dentro)
+- [Como alterar](#como-alterar)
+- [Como hospedar](#como-hospedar)
+
+## Guia de uso
+
+### Texto
+
+- Escreva a frase no campo **Texto do post**. A prévia muda enquanto você digita.
+- Para negrito, selecione um trecho e toque em **Negrito**. Sem seleção, o botão age na palavra em que está o cursor. Toque de novo para desfazer.
+- Você também pode escrever `*entre asteriscos*`. Os asteriscos não aparecem na imagem.
+- **Tamanho da letra** define o tamanho máximo. Se o texto não couber, a letra diminui sozinha.
+- Se nem assim couber, aparece um aviso para encurtar o texto.
+
+### Visual
+
+- **Cor do fundo:** 12 cores prontas, ou **Outra cor** para escolher livremente. A letra fica clara ou escura conforme o fundo.
+- **Posição:** conteúdo no topo ou no centro da imagem.
+- **Formato:**
+
+| Formato | Tamanho em pixels |
+|---|---|
+| Quadrado | 1080 × 1080 |
+| Feed 4:5 | 1080 × 1350 |
+| Story | 1080 × 1920 |
+
+No story, o conteúdo fica longe das bordas de cima e de baixo, onde o aplicativo costuma mostrar botões.
+
+### Perfil
+
+- Escolha a foto e ajuste zoom e posição.
+- Preencha nome e usuário. O `@` é colocado automaticamente.
+- Ligue ou desligue o selo. Ele é só um desenho e não comprova verificação em rede social.
+
+O perfil vale para todos os posts, inclusive os já salvos.
+
+### Posts
+
+Tudo é salvo automaticamente. Na aba **Posts** você cria, reabre, duplica e exclui. Após excluir, o botão **Desfazer** aparece por 5 segundos.
+
+### Postar e baixar
+
+- **Postar** abre o menu de compartilhar do celular com a imagem. Se o navegador não permitir, a imagem aparece na tela para você segurar o dedo e salvar.
+- **Baixar** salva a imagem em PNG.
+
+## Perguntas frequentes
+
+**Preciso criar conta?** Não.
+
+**Meus posts aparecem em outro aparelho?** Não. Eles ficam só no navegador em que foram criados.
+
+**Perdi meus posts. Dá para recuperar?** Não, se os dados do navegador foram apagados. Navegação anônima também não guarda os posts.
+
+**O Feedora publica sozinho no Instagram?** Não. Ele gera a imagem e abre o menu de compartilhar; você conclui a publicação na rede social.
+
+**Minha foto é enviada para algum servidor?** Não pelo Feedora. Ela é processada no próprio navegador e só sai do aparelho quando você compartilha a imagem.
+
+## Como funciona por dentro
+
+O app é um único arquivo, [`index.html`](../index.html), sem dependências de JavaScript e sem etapa de build.
+
+| Arquivo | Para que serve |
+|---|---|
+| `index.html` | O app inteiro |
+| `logo.svg` | Logo em vetor |
+| `icone.png` | Ícone para a tela de início |
+| `docs/` | Documentação e imagens do README |
+| `.nojekyll` | Faz o GitHub Pages servir os arquivos como estão |
+
+Principais funções do código:
+
+| Função | O que faz |
+|---|---|
+| `parse` | Separa o texto em parágrafos, palavras e trechos em negrito |
+| `layout` | Quebra as linhas e verifica se o texto cabe |
+| `draw` | Desenha o post no `<canvas>`, que é a própria prévia e a imagem final |
+| `write` | Salva os dados no navegador |
+| `share` e `download` | Compartilham ou baixam o PNG |
+
+Os dados ficam no `localStorage`, na chave `kuatiara.v1` (um nome anterior do projeto). Não mude essa chave: quem já usa o app perderia os posts salvos. A estrutura é:
+
+```json
+{
+  "me": { "nome": "", "user": "", "foto": "data:image/jpeg;base64,...", "selo": true, "zoom": 1, "px": 0.5, "py": 0.3 },
+  "posts": [{ "id": "", "txt": "", "bg": "#ffffff", "fmt": "sq", "pos": "top", "size": 104 }],
+  "cur": "id do post aberto"
+}
+```
+
+O código também tem trechos com `window.claude`, usados quando a página é aberta como artefato no Claude. Em um site comum, eles não têm efeito.
+
+## Como alterar
+
+| Para mudar | Edite em `index.html` |
+|---|---|
+| Cores prontas | `COLORS` |
+| Tamanhos das imagens | `SIZES` |
+| Frase e perfil iniciais | `initial` |
+| Cor do selo | `BLUE` |
+| Cores da interface | Variáveis em `:root`, no início do CSS |
+
+Para testar no computador, baixe o repositório e rode na pasta dele:
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Depois abra `http://127.0.0.1:8000`.
+
+## Como hospedar
+
+**GitHub Pages:** cada envio para a branch `main` atualiza o site em alguns minutos. Em uma cópia do repositório, ative em **Settings → Pages**, com a branch `main` e a pasta `/ (root)`.
+
+**Outro site:** envie `index.html` e `icone.png` para a mesma pasta. Use https, porque os navegadores só liberam o menu de compartilhar em páginas seguras.

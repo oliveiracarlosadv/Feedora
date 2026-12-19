@@ -19,6 +19,14 @@ Direto no navegador do celular, sem instalar nada e sem criar conta.
 
 </div>
 
+## Por que o Feedora
+
+Uma boa frase não deveria esperar por um programa de design. O post de texto com foto, nome e fundo liso é simples, mas montar um do zero pede alinhar, medir, ajustar a letra e exportar, toda vez.
+
+O Feedora faz só isso, e faz rápido: você configura o perfil uma vez e, daí em diante, só escreve.
+
+**E o nome?** É *feed* com *fedora*, o chapéu. Por isso o logo é um balão de post de chapéu.
+
 ## O que dá para fazer
 
 | | |
@@ -46,6 +54,10 @@ Sua foto, seu perfil e seus posts ficam só no navegador do seu aparelho. O Feed
 ## Sobre o selo
 
 O selo é apenas um elemento visual da imagem e não comprova verificação em nenhuma rede social. Use-o somente se o seu perfil for verificado.
+
+## Documentação
+
+O [guia completo](docs/DOCUMENTACAO.md) traz o passo a passo, as perguntas frequentes e como alterar ou hospedar o app.
 
 ## Para quem desenvolve
 
