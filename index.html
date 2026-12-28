@@ -122,11 +122,11 @@ dialog .row button{flex:1}
   <small id="warn" role="status" hidden>O texto não cabe inteiro na imagem. Encurte um pouco.</small>
   <div class="row"><input type="file" id="anexo" accept="image/*"><label class="pick" for="anexo" id="anexar">Anexar imagem</label><button id="noimg" hidden>Remover imagem</button></div>
   <div id="iadj" hidden>
-   <div class="seg" data-k="shape" role="group" aria-label="Formato da imagem anexada" style="margin-bottom:14px"><button data-v="ret">Retangular</button><button data-v="qua">Quadrada</button></div>
+   <div class="seg" data-k="shape" role="group" aria-label="Formato da imagem anexada" style="margin-bottom:14px"><button data-v="ret">Retangular</button><button data-v="qua">Quadrada (inteira)</button></div>
    <label for="iz">Zoom da imagem</label><input type="range" id="iz" min="1" max="3" step="0.02">
    <label for="ix">Mover imagem na horizontal</label><input type="range" id="ix" min="0" max="1" step="0.01">
    <label for="iy">Mover imagem na vertical</label><input type="range" id="iy" min="0" max="1" step="0.01">
-   <small>Quadrada preenche a área do post. Para aparecer ainda maior, use Feed 4:5 ou Story na aba Visual.</small>
+   <small>Retangular corta a foto em uma faixa. Quadrada mostra a foto inteira, sem cortes. Para aparecer maior, use Feed 4:5 ou Story na aba Visual.</small>
   </div>
   <div><label for="size">Tamanho da letra</label><input type="range" id="size" min="36" max="160" step="2"></div>
  </section>
@@ -266,7 +266,7 @@ function badge(x, y, R, fill, tick) {
 }
 function draw() {
   const p = post(), me = S.me, [w,h] = SIZES[p.fmt], pic = picture(p);
-  // A imagem quadrada preenche a área do post: margens e cabeçalho ficam menores para ela crescer.
+  // No modo quadrado a imagem aparece inteira, sem cortes: margens e cabeçalho ficam menores para ela crescer.
   const fill = pic && p.shape === 'qua', M = fill ? 56 : 88, W = w - M*2, A = fill ? 150 : 198, Z = A/198, GAP = fill ? 32 : pic ? 48 : 92;
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   const ink = isDark(p.bg) ? '#ffffff' : '#0a0a0a';
@@ -278,8 +278,8 @@ function draw() {
   const hasText = !!p.txt.trim(), IG = pic && hasText ? (fill ? 28 : 40) : 0;
   const textH = () => hasText ? L.lines.length*size*1.3 : 0;
   // Com imagem, a letra diminui para dar espaço a ela; só depois a imagem encolhe até o mínimo.
-  const full = fill ? W : W*9/16;
-  const steps = pic ? [[Math.min(full, room*(fill ? .78 : .55)), 48], [240, 30]] : [[0, 30]];
+  const ratio = fill ? pic.width/pic.height : 16/9, full = Math.min(W/ratio, fill ? room : W), floor = Math.min(240, full);
+  const steps = pic ? [[Math.min(full, room*(fill ? .82 : .55)), 48], [floor, 30]] : [[0, 30]];
   let need = 0;
   for (const [min, smallest] of steps) {
     need = min + IG;
@@ -288,7 +288,7 @@ function draw() {
   }
   const lh = size*1.3, over = textH() + need > room + .5;
   $('warn').hidden = !over;
-  const imgH = pic ? Math.min(full, Math.max(240, room - textH() - IG)) : 0, imgW = W;
+  const imgH = pic ? Math.min(full, Math.max(floor, room - textH() - IG)) : 0, imgW = fill ? Math.min(W, imgH*ratio) : W, ix = M + (W - imgW)/2;
   const y0 = p.pos === 'mid' && !over ? top + (room - textH() - IG - imgH)/2 : top;
 
   // foto
@@ -325,9 +325,9 @@ function draw() {
   if (pic) {
     const iy = y0 + A + GAP + textH() + IG, k = Math.max(imgW/pic.width, imgH/pic.height)*p.iz, pw = pic.width*k, ph = pic.height*k;
     g.save(); g.beginPath();
-    g.roundRect ? g.roundRect(M, iy, imgW, imgH, 28) : g.rect(M, iy, imgW, imgH);
+    g.roundRect ? g.roundRect(ix, iy, imgW, imgH, 28) : g.rect(ix, iy, imgW, imgH);
     g.clip(); g.imageSmoothingQuality = 'high';
-    g.drawImage(pic, M - (pw-imgW)*p.ix, iy - (ph-imgH)*p.iy, pw, ph);
+    g.drawImage(pic, ix - (pw-imgW)*p.ix, iy - (ph-imgH)*p.iy, pw, ph);
     g.restore();
   }
 }
