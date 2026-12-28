@@ -21,6 +21,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 button,input,textarea{font:inherit;color:inherit}
 button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 16px;font-weight:600;cursor:pointer;touch-action:manipulation}
+#just[aria-pressed=true]{background:var(--act);color:var(--on);border-color:transparent}
 button.main{background:var(--act);color:var(--on);border-color:transparent}
 :focus-visible{outline:3px solid var(--act);outline-offset:2px}
 #stage{position:sticky;top:0;z-index:2;background:var(--stage);padding:14px 16px;display:grid;place-items:center}
@@ -115,9 +116,18 @@ dialog .row button{flex:1}
   </div>
   <div class="row">
    <button id="bold"><b>Negrito</b></button>
-   <small style="flex:1">Selecione um trecho e toque em Negrito, ou escreva *entre asteriscos*.</small>
+   <button id="just" aria-pressed="false">Justificar texto</button>
+   <small style="flex-basis:100%">Selecione um trecho e toque em Negrito, ou escreva *entre asteriscos*.</small>
   </div>
   <small id="warn" role="status" hidden>O texto não cabe inteiro na imagem. Encurte um pouco.</small>
+  <div class="row"><input type="file" id="anexo" accept="image/*"><label class="pick" for="anexo" id="anexar">Anexar imagem</label><button id="noimg" hidden>Remover imagem</button></div>
+  <div id="iadj" hidden>
+   <div class="seg" data-k="shape" role="group" aria-label="Formato da imagem anexada" style="margin-bottom:14px"><button data-v="ret">Retangular</button><button data-v="qua">Quadrada</button></div>
+   <label for="iz">Zoom da imagem</label><input type="range" id="iz" min="1" max="3" step="0.02">
+   <label for="ix">Mover imagem na horizontal</label><input type="range" id="ix" min="0" max="1" step="0.01">
+   <label for="iy">Mover imagem na vertical</label><input type="range" id="iy" min="0" max="1" step="0.01">
+   <small>Para a imagem aparecer maior, use Feed 4:5 ou Story na aba Visual.</small>
+  </div>
   <div><label for="size">Tamanho da letra</label><input type="range" id="size" min="36" max="160" step="2"></div>
  </section>
 
@@ -187,7 +197,7 @@ dialog .row button{flex:1}
 const $ = i => document.getElementById(i), KEY = 'kuatiara.v1', BLUE = '#2f86f6';
 const COLORS = [['Branco','#ffffff'],['Preto','#000000'],['Grafite','#23272f'],['Cinza','#e8eaee'],['Azul','#1c62d6'],['Marinho','#0f2547'],['Vinho','#6b1226'],['Vermelho','#d42a2a'],['Verde','#0f5a43'],['Amarelo','#ffd43b'],['Rosa','#ffd3de'],['Areia','#e9dcc5']];
 const SIZES = {sq:[1080,1080], pt:[1080,1350], st:[1080,1920]};
-const newPost = (txt = '', base = {}) => ({id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), txt, bg: base.bg || '#ffffff', fmt: base.fmt || 'sq', pos: base.pos || 'top', size: base.size || 104});
+const newPost = (txt = '', base = {}) => ({id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), txt, bg: base.bg || '#ffffff', fmt: base.fmt || 'sq', pos: base.pos || 'top', size: base.size || 104, just: !!base.just});
 const initial = () => {
   const p = newPost('*Ideia boa* não se guarda. *Se publica.*');
   return {me:{nome:'Seu Nome', user:'seuusuario', foto:'', selo:true, zoom:1, px:.5, py:.3}, posts:[p], cur:p.id};
@@ -225,19 +235,24 @@ function parse(txt) {
     return words.filter(w => w.length);
   });
 }
-function layout(paras, size, W) {
+function layout(paras, size, W, just) {
   const measure = r => { g.font = font(r.b ? 800 : 400, size); return g.measureText(r.t).width; };
   g.font = font(400, size);
   const space = g.measureText(' ').width, lines = [];
   let fits = true;
   for (const words of paras) {
-    let line = [], x = 0;
+    let line = [], x = 0, n = 0;
     for (const w of words) {
       const ws = w.map(measure), ww = ws.reduce((a,b) => a+b, 0);
       if (ww > W) fits = false;
-      if (line.length && x + space + ww > W) { lines.push(line); line = []; x = 0; }
+      if (line.length && x + space + ww > W) {
+        // Justificado: a sobra da linha é dividida entre as palavras. A última linha do parágrafo não passa por aqui.
+        if (just && n > 1) for (const r of line) r.x += r.n*(W - x)/(n - 1);
+        lines.push(line); line = []; x = 0; n = 0;
+      }
       if (line.length) x += space;
-      w.forEach((r,i) => { line.push({...r, x}); x += ws[i]; });
+      w.forEach((r,i) => { line.push({...r, x, n}); x += ws[i]; });
+      n++;
     }
     lines.push(line);
   }
@@ -250,18 +265,29 @@ function badge(x, y, R, fill, tick) {
   g.beginPath(); g.moveTo(x-R*.34, y+R*.03); g.lineTo(x-R*.09, y+R*.28); g.lineTo(x+R*.36, y-R*.24); g.stroke();
 }
 function draw() {
-  const p = post(), me = S.me, [w,h] = SIZES[p.fmt], M = 88, W = w - M*2, A = 198, GAP = 92;
+  const p = post(), me = S.me, [w,h] = SIZES[p.fmt], M = 88, W = w - M*2, A = 198, pic = picture(p), GAP = pic ? 48 : 92;
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   const ink = isDark(p.bg) ? '#ffffff' : '#0a0a0a';
   const top = p.fmt === 'st' ? 250 : M, bottom = p.fmt === 'st' ? 300 : M;
   g.globalAlpha = 1; g.fillStyle = p.bg; g.fillRect(0,0,w,h);
 
   const room = h - top - bottom - A - GAP, paras = parse(p.txt);
-  let size = +p.size, L = layout(paras, size, W);
-  while ((!L.fits || L.lines.length*size*1.3 > room) && size > 30) { size -= 2; L = layout(paras, size, W); }
-  const lh = size*1.3, over = L.lines.length*lh > room;
+  let size = +p.size, L = layout(paras, size, W, p.just);
+  const hasText = !!p.txt.trim(), IG = pic && hasText ? 40 : 0;
+  const textH = () => hasText ? L.lines.length*size*1.3 : 0;
+  // Com imagem, a letra diminui para dar espaço a ela; só depois a imagem encolhe até o mínimo.
+  const full = p.shape === 'qua' ? W : W*9/16;
+  const steps = pic ? [[Math.min(full, room*(p.shape === 'qua' ? .64 : .55)), 48], [240, 30]] : [[0, 30]];
+  let need = 0;
+  for (const [min, smallest] of steps) {
+    need = min + IG;
+    while ((!L.fits || textH() + need > room) && size > smallest) { size -= 2; L = layout(paras, size, W, p.just); }
+    if (L.fits && textH() + need <= room) break;
+  }
+  const lh = size*1.3, over = textH() + need > room + .5;
   $('warn').hidden = !over;
-  const y0 = p.pos === 'mid' && !over ? top + (room - L.lines.length*lh)/2 : top;
+  const imgH = pic ? Math.min(full, Math.max(240, room - textH() - IG)) : 0, imgW = p.shape === 'qua' ? imgH : W;
+  const y0 = p.pos === 'mid' && !over ? top + (room - textH() - IG - imgH)/2 : top;
 
   // foto
   const cx = M + A/2, cy = y0 + A/2;
@@ -292,6 +318,58 @@ function draw() {
   // texto
   const ty = y0 + A + GAP + size;
   L.lines.forEach((line, i) => line.forEach(r => { g.font = font(r.b ? 800 : 400, size); g.fillText(r.t, M + r.x, ty + i*lh); }));
+
+  // imagem anexada
+  if (pic) {
+    const iy = y0 + A + GAP + textH() + IG, k = Math.max(imgW/pic.width, imgH/pic.height)*p.iz, pw = pic.width*k, ph = pic.height*k;
+    g.save(); g.beginPath();
+    g.roundRect ? g.roundRect(M, iy, imgW, imgH, 28) : g.rect(M, iy, imgW, imgH);
+    g.clip(); g.imageSmoothingQuality = 'high';
+    g.drawImage(pic, M - (pw-imgW)*p.ix, iy - (ph-imgH)*p.iy, pw, ph);
+    g.restore();
+  }
+}
+
+/* ---------- imagens anexadas ---------- */
+// Ficam no IndexedDB, porque o localStorage é pequeno para fotos. O post guarda só o código da imagem.
+const pics = new Map();
+let dbP;
+const db = () => dbP ||= new Promise((ok, no) => {
+  const q = indexedDB.open('feedora', 1);
+  q.onupgradeneeded = () => q.result.createObjectStore('img');
+  q.onsuccess = () => ok(q.result); q.onerror = () => { dbP = null; no(q.error); };
+});
+async function store(mode, fn) {
+  const t = (await db()).transaction('img', mode), q = fn(t.objectStore('img'));
+  return new Promise((ok, no) => { t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error); });
+}
+const decode = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+// Devolve a imagem se já estiver na memória; senão, carrega e redesenha.
+function picture(p) {
+  if (!p.img) return null;
+  const x = pics.get(p.img);
+  if (!x) loadPicture(p.img);
+  return x instanceof Image ? x : null;
+}
+function loadPicture(id) {
+  if (!pics.has(id)) pics.set(id, store('readonly', o => o.get(id)).then(src => src ? decode(src) : Promise.reject()).then(
+    im => { pics.set(id, im); paint(); },
+    () => { pics.set(id, 'erro'); toast('Não encontrei a imagem deste post. Anexe de novo.'); }));
+  return pics.get(id);
+}
+async function cleanup() {
+  const used = new Set(S.posts.map(p => p.img));
+  try { for (const k of await store('readonly', o => o.getAllKeys())) if (!used.has(k)) await store('readwrite', o => o.delete(k)); } catch {}
+}
+// Lê a foto escolhida, reduz e devolve em JPEG.
+async function shrink(file, side) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = await decode(url), k = Math.min(1, side/Math.min(im.width, im.height), side*2/Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(im.width*k)); c.height = Math.max(1, Math.round(im.height*k));
+    const q = c.getContext('2d'); q.fillStyle = '#fff'; q.fillRect(0,0,c.width,c.height); q.drawImage(im,0,0,c.width,c.height);
+    return c.toDataURL('image/jpeg', .88);
+  } finally { URL.revokeObjectURL(url); }
 }
 
 /* ---------- interface ---------- */
@@ -307,10 +385,13 @@ function sync() {
   $('nome').value = me.nome; $('user').value = me.user; $('selo').checked = me.selo;
   for (const k of ['zoom','px','py']) $(k).value = me[k];
   $('adj').hidden = $('nophoto').hidden = !me.foto;
+  $('iadj').hidden = $('noimg').hidden = !p.img; $('anexar').textContent = p.img ? 'Trocar imagem' : 'Anexar imagem';
+  if (p.img) for (const k of ['iz','ix','iy']) $(k).value = p[k];
   marks();
 }
 function marks() {
   const p = post();
+  $('just').setAttribute('aria-pressed', !!p.just);
   document.querySelectorAll('.seg').forEach(s => s.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', p[s.dataset.k] === b.dataset.v)));
   $('sw').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === p.bg));
 }
@@ -320,7 +401,7 @@ function list() {
     li.setAttribute('aria-current', p.id === S.cur);
     const open = mk('open', '', () => { S.cur = p.id; sync(); changed(); tab('texto'); });
     const dot = document.createElement('i'), t = document.createElement('span');
-    dot.style.background = p.bg; t.textContent = p.txt.replaceAll('*','').trim() || 'Sem texto'; open.append(dot, t);
+    dot.style.background = p.bg; t.textContent = p.txt.replaceAll('*','').trim() || (p.img ? 'Imagem sem texto' : 'Sem texto'); open.append(dot, t);
     li.append(open,
       mk('sm', 'Duplicar', () => { const c = {...p, id: newPost().id}; S.posts.unshift(c); S.cur = c.id; sync(); changed(); list(); }),
       mk('sm', 'Excluir', () => remove(p)));
@@ -350,11 +431,12 @@ function loadPhoto(src) {
 
 /* ---------- imagem ---------- */
 async function blob() {
+  if (post().img) await loadPicture(post().img);
   draw();
   return new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('sem imagem')), 'image/png'));
 }
 const fname = () => `post-${new Date().toLocaleDateString('sv')}-${post().id.slice(-4)}.png`;
-function show() { draw(); $('out').src = cv.toDataURL('image/png'); if (!$('dlg').open) $('dlg').showModal(); }
+async function show() { if (post().img) await loadPicture(post().img); draw(); $('out').src = cv.toDataURL('image/png'); if (!$('dlg').open) $('dlg').showModal(); }
 async function download() {
   try {
     const b = await blob();
@@ -398,25 +480,36 @@ $('bold').onclick = () => {
   if (!document.execCommand('insertText', false, r)) t.setRangeText(r, a, b, 'end');
   t.setSelectionRange(a, a + r.length); post().txt = t.value; changed();
 };
+$('just').onclick = () => { post().just = !post().just; marks(); changed(); };
 $('nome').oninput = e => { S.me.nome = e.target.value; changed(); };
 $('user').oninput = e => { S.me.user = e.target.value.trim().replace(/^@+/, ''); changed(); };
 $('selo').onchange = e => { S.me.selo = e.target.checked; changed(); };
 for (const k of ['zoom','px','py']) $(k).oninput = e => { S.me[k] = +e.target.value; changed(); };
 $('nophoto').onclick = () => { S.me.foto = ''; loadPhoto(''); sync(); changed(); };
-$('file').onchange = e => {
+$('file').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  const im = new Image(), url = URL.createObjectURL(f);
-  im.onerror = () => { URL.revokeObjectURL(url); toast('Não consegui abrir essa foto. Tente um JPG ou PNG.'); };
-  im.onload = () => {
-    const k = Math.min(1, 720/Math.min(im.width, im.height)), c = document.createElement('canvas');
-    c.width = im.width*k; c.height = im.height*k;
-    const q = c.getContext('2d'); q.fillStyle = '#fff'; q.fillRect(0,0,c.width,c.height); q.drawImage(im,0,0,c.width,c.height);
-    URL.revokeObjectURL(url);
-    Object.assign(S.me, {foto: c.toDataURL('image/jpeg', .88), zoom:1, px:.5, py:.3});
-    loadPhoto(S.me.foto); sync(); changed();
-  };
-  im.src = url;
+  try { S.me.foto = await shrink(f, 720); }
+  catch { return toast('Não consegui abrir essa foto. Tente um JPG ou PNG.'); }
+  Object.assign(S.me, {zoom:1, px:.5, py:.3});
+  loadPhoto(S.me.foto); sync(); changed();
 };
+$('anexo').onchange = async e => {
+  const f = e.target.files[0], p = post(); e.target.value = ''; if (!f) return;
+  let src, im;
+  try { src = await shrink(f, 1080); im = await decode(src); }
+  catch { return toast('Não consegui abrir essa imagem. Tente um JPG ou PNG.'); }
+  const id = newPost().id;
+  try { await store('readwrite', o => o.put(src, id)); }
+  catch { toast('A imagem não pôde ser guardada. Ela some ao fechar o app.'); }
+  pics.set(id, im);
+  Object.assign(p, {img:id, shape:p.shape || 'ret', iz:1, ix:.5, iy:.5});
+  sync(); write(); paint();
+};
+$('noimg').onclick = () => {
+  const p = post(), id = p.img; p.img = ''; sync(); changed();
+  toast('Imagem removida', () => { p.img = id; sync(); changed(); });
+};
+for (const k of ['iz','ix','iy']) $(k).oninput = e => { post()[k] = +e.target.value; changed(); };
 $('novo').onclick = () => { const p = newPost('', post()); S.posts.unshift(p); S.cur = p.id; sync(); changed(); tab('texto'); $('txt').focus(); };
 $('dl').onclick = $('dl2').onclick = download;
 $('go').onclick = share;
@@ -467,6 +560,7 @@ function start(d) {
   let seen = !!S.me.foto || S.me.nome !== 'Seu Nome'; try { seen ||= !!localStorage.getItem('feedora.visto'); } catch {}
   $('como').hidden = !!(window.claude || standalone);
   if (!seen && !window.claude && !standalone) welcome();
+  if (known) cleanup();
   update();
 }
 if (window.claude) { $('go').textContent = 'Gerar imagem'; $('sobre').hidden = true; }

@@ -33,7 +33,8 @@ O Feedora faz só isso, e faz rápido: você configura o perfil uma vez e, daí 
 
 | | |
 |---|---|
-| **Texto** | Escreva, edite e destaque trechos em negrito. A letra se ajusta para caber na imagem. |
+| **Texto** | Escreva, edite e destaque trechos em negrito e justifique o texto. A letra se ajusta para caber na imagem. |
+| **Imagem** | Anexe uma foto abaixo do texto, retangular ou quadrada, com zoom e posição. |
 | **Cores** | 12 cores de fundo prontas ou qualquer outra. A cor da letra muda sozinha para continuar legível. |
 | **Formatos** | Quadrado, feed 4:5 e story. |
 | **Perfil** | Nome, usuário, foto com zoom e posição, e selo opcional. |

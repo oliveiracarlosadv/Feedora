@@ -15,8 +15,17 @@
 - Escreva a frase no campo **Texto do post**. A prévia muda enquanto você digita.
 - Para negrito, selecione um trecho e toque em **Negrito**. Sem seleção, o botão age na palavra em que está o cursor. Toque de novo para desfazer.
 - Você também pode escrever `*entre asteriscos*`. Os asteriscos não aparecem na imagem.
+- **Justificar texto** alinha a frase nas duas margens. A última linha de cada parágrafo fica à esquerda. Toque de novo para desligar.
 - **Tamanho da letra** define o tamanho máximo. Se o texto não couber, a letra diminui sozinha.
 - Se nem assim couber, aparece um aviso para encurtar o texto.
+
+### Imagem anexada
+
+- Na aba **Texto**, toque em **Anexar imagem**. Ela aparece abaixo do texto, uma por post.
+- Escolha **Retangular**, que ocupa toda a largura, ou **Quadrada**.
+- Ajuste o zoom e a posição para enquadrar.
+- O tamanho se adapta ao espaço livre. Para a imagem aparecer maior, encurte o texto ou use **Feed 4:5** ou **Story**.
+- O post também pode ter só a imagem, sem texto.
 
 ### Visual
 
@@ -95,17 +104,21 @@ Principais funções do código:
 | `parse` | Separa o texto em parágrafos, palavras e trechos em negrito |
 | `layout` | Quebra as linhas e verifica se o texto cabe |
 | `draw` | Desenha o post no `<canvas>`, que é a própria prévia e a imagem final |
+| `shrink` | Reduz a foto escolhida e converte para JPEG |
+| `picture` | Carrega a imagem anexada ao post |
 | `write` | Salva os dados no navegador |
 | `update` | Compara a data da página com a do site (`Last-Modified`) e recarrega se houver versão nova |
 | `welcome` | Abre a tela de boas-vindas |
 | `share` e `download` | Compartilham ou baixam o PNG |
 
-Os dados ficam no `localStorage`, na chave `kuatiara.v1` (um nome anterior do projeto). Não mude essa chave: quem já usa o app perderia os posts salvos. A estrutura é:
+As imagens anexadas ficam no IndexedDB (banco `feedora`), porque o `localStorage` é pequeno para fotos. O post guarda só o código da imagem, e as que não são mais usadas são apagadas quando o app abre.
+
+Os demais dados ficam no `localStorage`, na chave `kuatiara.v1` (um nome anterior do projeto). Não mude essa chave: quem já usa o app perderia os posts salvos. A estrutura é:
 
 ```json
 {
   "me": { "nome": "", "user": "", "foto": "data:image/jpeg;base64,...", "selo": true, "zoom": 1, "px": 0.5, "py": 0.3 },
-  "posts": [{ "id": "", "txt": "", "bg": "#ffffff", "fmt": "sq", "pos": "top", "size": 104 }],
+  "posts": [{ "id": "", "txt": "", "bg": "#ffffff", "fmt": "sq", "pos": "top", "size": 104, "just": false, "img": "código da imagem", "shape": "ret", "iz": 1, "ix": 0.5, "iy": 0.5 }],
   "cur": "id do post aberto"
 }
 ```
