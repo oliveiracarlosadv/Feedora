@@ -21,6 +21,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 button,input,textarea{font:inherit;color:inherit}
 button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 16px;font-weight:600;cursor:pointer;touch-action:manipulation}
+#fmtbar{gap:8px}#fmtbar button{padding:0 10px;font-size:15px}
 #just[aria-pressed=true]{background:var(--act);color:var(--on);border-color:transparent}
 button.main{background:var(--act);color:var(--on);border-color:transparent}
 :focus-visible{outline:3px solid var(--act);outline-offset:2px}
@@ -41,7 +42,7 @@ textarea,input[type=text]{width:100%;background:var(--field);border:1px solid va
 textarea{min-height:128px;resize:vertical;display:block;line-height:1.4}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .seg{display:flex;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:3px}
-.seg button{flex:1;border:0;background:none;border-radius:9px;padding:0 8px;color:var(--soft)}
+.seg button{flex:1 1 auto;border:0;background:none;border-radius:9px;padding:0 6px;font-size:15px;color:var(--soft)}
 .seg button[aria-pressed=true]{background:var(--act);color:var(--on)}
 input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 small{color:var(--soft);font-size:14px;display:block}
@@ -70,6 +71,14 @@ dialog::backdrop{background:#000a}
 dialog img{display:block;max-width:100%;max-height:56dvh;margin:0 auto 14px;border:1px solid var(--line);-webkit-touch-callout:default}
 dialog p{margin:0 0 14px}
 dialog .row button{flex:1}
+#save h2{margin:0 0 14px;font-size:24px;line-height:1.15}
+#save .opts{display:grid;gap:10px;margin-bottom:14px}
+#save .opts button{display:flex;align-items:center;gap:16px;padding:10px 14px;min-height:96px;text-align:start}
+#save .opts button:hover{border-color:var(--act)}
+#save canvas{max-width:76px;max-height:76px;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
+#save .opts canvas{flex:none;margin:auto 0}
+#save span{color:var(--soft);font-weight:400;font-size:15px}#save span b{display:block;color:var(--ink);font-size:17px}
+#nosave{width:100%}
 #toast{position:fixed;z-index:4;left:16px;right:16px;bottom:84px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 16px;display:flex;align-items:center;justify-content:space-between;min-height:48px}
 #toast button{background:none;border:0;text-decoration:underline}
 #splash{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:var(--stage);color:#fff;padding:28px 20px;overflow:auto}
@@ -114,9 +123,10 @@ dialog .row button{flex:1}
    <label for="txt">Texto do post</label>
    <textarea id="txt" placeholder="Escreva sua frase"></textarea>
   </div>
-  <div class="row">
+  <div class="row" id="fmtbar">
    <button id="bold"><b>Negrito</b></button>
    <button id="just" aria-pressed="false">Justificar texto</button>
+   <button id="clear">Limpar texto</button>
    <small style="flex-basis:100%">Selecione um trecho e toque em Negrito, ou escreva *entre asteriscos*.</small>
   </div>
   <small id="warn" role="status" hidden>O texto não cabe inteiro na imagem. Encurte um pouco.</small>
@@ -126,7 +136,7 @@ dialog .row button{flex:1}
    <label for="iz">Zoom da imagem</label><input type="range" id="iz" min="1" max="3" step="0.02">
    <label for="ix">Mover imagem na horizontal</label><input type="range" id="ix" min="0" max="1" step="0.01">
    <label for="iy">Mover imagem na vertical</label><input type="range" id="iy" min="0" max="1" step="0.01">
-   <small>Retangular corta a foto em uma faixa. Quadrada mostra a foto inteira, sem cortes. Para aparecer maior, use Feed 4:5 ou Story na aba Visual.</small>
+   <small>Retangular corta a foto em uma faixa. Quadrada mostra a foto inteira, sem cortes. Para aparecer maior, use Retrato ou Story na aba Visual.</small>
   </div>
   <div><label for="size">Tamanho da letra</label><input type="range" id="size" min="36" max="160" step="2"></div>
  </section>
@@ -134,7 +144,7 @@ dialog .row button{flex:1}
  <section id="p-visual" role="tabpanel" aria-labelledby="t-visual" hidden>
   <div><span class="lab">Cor do fundo</span><div id="sw"></div></div>
   <div class="row"><input type="color" id="bg"><label for="bg" style="margin:0">Outra cor</label></div>
-  <div><span class="lab">Formato</span><div class="seg" data-k="fmt"><button data-v="sq">Quadrado</button><button data-v="pt">Feed 4:5</button><button data-v="st">Story</button></div></div>
+  <div><span class="lab">Formato</span><div class="seg" data-k="fmt"><button data-v="sq">Quadrado</button><button data-v="pt">Retrato</button><button data-v="ls">Paisagem</button><button data-v="st">Story</button></div></div>
   <div><span class="lab">Posição</span><div class="seg" data-k="pos"><button data-v="top">Topo</button><button data-v="mid">Centro</button></div></div>
  </section>
 
@@ -159,8 +169,19 @@ dialog .row button{flex:1}
  </section>
 </div>
 </main>
-<div id="bar"><div><button id="dl">Baixar</button><button id="go" class="main">Postar</button></div></div>
+<div id="bar"><div><button id="dl">Salvar</button><button id="go" class="main">Postar</button></div></div>
 <div id="toast" role="status" hidden><span></span><button>Desfazer</button></div>
+<dialog id="save" aria-labelledby="stt">
+ <h2 id="stt">Salvar para o Instagram</h2>
+ <div class="opts">
+  <button data-f="pt"><canvas aria-hidden="true"></canvas><span><b>Feed retrato</b>1080 × 1350</span></button>
+  <button data-f="ls"><canvas aria-hidden="true"></canvas><span><b>Feed paisagem</b>1080 × 566</span></button>
+  <button data-f="st"><canvas aria-hidden="true"></canvas><span><b>Story</b>1080 × 1920</span></button>
+  <button data-f="sq"><canvas aria-hidden="true"></canvas><span><b>Feed quadrado</b>1080 × 1080</span></button>
+ </div>
+ <p id="iosnote" hidden>No menu que abrir, toque em <b>Salvar Imagem</b> para guardar em Fotos.</p>
+ <button id="nosave">Voltar</button>
+</dialog>
 <dialog id="dlg" aria-label="Imagem pronta">
  <img id="out" alt="Imagem do post">
  <p>Segure o dedo na imagem para salvar ou compartilhar, ou use o botão Baixar. Depois é só escolher a imagem no Instagram.</p>
@@ -196,7 +217,8 @@ dialog .row button{flex:1}
 {
 const $ = i => document.getElementById(i), KEY = 'kuatiara.v1', BLUE = '#2f86f6';
 const COLORS = [['Branco','#ffffff'],['Preto','#000000'],['Grafite','#23272f'],['Cinza','#e8eaee'],['Azul','#1c62d6'],['Marinho','#0f2547'],['Vinho','#6b1226'],['Vermelho','#d42a2a'],['Verde','#0f5a43'],['Amarelo','#ffd43b'],['Rosa','#ffd3de'],['Areia','#e9dcc5']];
-const SIZES = {sq:[1080,1080], pt:[1080,1350], st:[1080,1920]};
+const SIZES = {sq:[1080,1080], pt:[1080,1350], ls:[1080,566], st:[1080,1920]};
+const NAMES = {pt:'Feed retrato', ls:'Feed paisagem', st:'Story', sq:'Feed quadrado'};
 const newPost = (txt = '', base = {}) => ({id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), txt, bg: base.bg || '#ffffff', fmt: base.fmt || 'sq', pos: base.pos || 'top', size: base.size || 104, just: !!base.just});
 const initial = () => {
   const p = newPost('*Ideia boa* não se guarda. *Se publica.*');
@@ -264,31 +286,34 @@ function badge(x, y, R, fill, tick) {
   g.strokeStyle = tick; g.lineWidth = R*.19; g.lineCap = g.lineJoin = 'round';
   g.beginPath(); g.moveTo(x-R*.34, y+R*.03); g.lineTo(x-R*.09, y+R*.28); g.lineTo(x+R*.36, y-R*.24); g.stroke();
 }
-function draw() {
-  const p = post(), me = S.me, [w,h] = SIZES[p.fmt], pic = picture(p);
+function draw(fmt = post().fmt) {
+  const p = post(), me = S.me, [w,h] = SIZES[fmt], ls = fmt === 'ls', pic = picture(p);
   // No modo quadrado a imagem aparece inteira, sem cortes: margens e cabeçalho ficam menores para ela crescer.
-  const fill = pic && p.shape === 'qua', M = fill ? 56 : 88, W = w - M*2, A = fill ? 150 : 198, Z = A/198, GAP = fill ? 32 : pic ? 48 : 92;
+  const fill = pic && p.shape === 'qua', M = ls ? 44 : fill ? 56 : 88, W = w - M*2, A = ls ? 110 : fill ? 150 : 198, Z = A/198, GAP = ls ? 26 : fill ? 32 : pic ? 48 : 92;
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   const ink = isDark(p.bg) ? '#ffffff' : '#0a0a0a';
-  const top = p.fmt === 'st' ? 250 : M, bottom = p.fmt === 'st' ? 300 : M;
+  const top = fmt === 'st' ? 250 : M, bottom = fmt === 'st' ? 300 : M;
   g.globalAlpha = 1; g.fillStyle = p.bg; g.fillRect(0,0,w,h);
 
   const room = h - top - bottom - A - GAP, paras = parse(p.txt);
-  let size = +p.size, L = layout(paras, size, W, p.just);
-  const hasText = !!p.txt.trim(), IG = pic && hasText ? (fill ? 28 : 40) : 0;
+  const hasText = !!p.txt.trim(), IG = pic && hasText && !ls ? (fill ? 28 : 40) : 0;
   const textH = () => hasText ? L.lines.length*size*1.3 : 0;
   // Com imagem, a letra diminui para dar espaço a ela; só depois a imagem encolhe até o mínimo.
   const ratio = fill ? pic.width/pic.height : 16/9, full = Math.min(W/ratio, fill ? room : W), floor = Math.min(240, full);
-  const steps = pic ? [[Math.min(full, room*(fill ? .82 : .55)), 48], [floor, 30]] : [[0, 30]];
+  // Na paisagem, a imagem fica ao lado do texto, ocupando até metade da largura.
+  const sideW = ls && pic ? (fill ? Math.min(W*.5, (h - M*2)*ratio) : W*.46) : 0, sideH = fill ? sideW/ratio : h - M*2;
+  const TW = sideW ? W - sideW - 36 : W;
+  let size = +p.size, L = layout(paras, size, TW, p.just);
+  const steps = pic && !ls ? [[Math.min(full, room*(fill ? .82 : .55)), 48], [floor, 30]] : [[0, 30]];
   let need = 0;
   for (const [min, smallest] of steps) {
     need = min + IG;
-    while ((!L.fits || textH() + need > room) && size > smallest) { size -= 2; L = layout(paras, size, W, p.just); }
+    while ((!L.fits || textH() + need > room) && size > smallest) { size -= 2; L = layout(paras, size, TW, p.just); }
     if (L.fits && textH() + need <= room) break;
   }
   const lh = size*1.3, over = textH() + need > room + .5;
   $('warn').hidden = !over;
-  const imgH = pic ? Math.min(full, Math.max(floor, room - textH() - IG)) : 0, imgW = fill ? Math.min(W, imgH*ratio) : W, ix = M + (W - imgW)/2;
+  const imgH = pic && !ls ? Math.min(full, Math.max(floor, room - textH() - IG)) : 0, imgW = fill ? Math.min(W, imgH*ratio) : W, ix = M + (W - imgW)/2;
   const y0 = p.pos === 'mid' && !over ? top + (room - textH() - IG - imgH)/2 : top;
 
   // foto
@@ -306,7 +331,7 @@ function draw() {
   g.restore();
 
   // nome, selo e usuário
-  const x = M + A + 22*Z, seal = me.selo ? 70*Z : 0, maxN = w - M - x - seal;
+  const x = M + A + 22*Z, seal = me.selo ? 70*Z : 0, maxN = M + TW - x - seal;
   let ns = Math.round(62*Z); g.font = font(600, ns);
   while (g.measureText(me.nome).width > maxN && ns > 24) g.font = font(600, --ns);
   const nw = Math.min(g.measureText(me.nome).width, maxN);
@@ -314,8 +339,8 @@ function draw() {
   if (me.selo) badge(x + nw + 42*Z, y0+85*Z-ns*.34, 27*Z, nearBlue(p.bg) ? '#ffffff' : BLUE, nearBlue(p.bg) ? p.bg : '#ffffff');
   const at = me.user ? '@' + me.user : '';
   let us = Math.round(46*Z); g.font = font(400, us);
-  while (g.measureText(at).width > w-M-x && us > 20) g.font = font(400, --us);
-  g.fillStyle = ink; g.globalAlpha = .66; g.fillText(at, x, y0+150*Z, w-M-x); g.globalAlpha = 1;
+  while (g.measureText(at).width > M+TW-x && us > 20) g.font = font(400, --us);
+  g.fillStyle = ink; g.globalAlpha = .66; g.fillText(at, x, y0+150*Z, M+TW-x); g.globalAlpha = 1;
 
   // texto
   const ty = y0 + A + GAP + size;
@@ -323,13 +348,16 @@ function draw() {
 
   // imagem anexada
   if (pic) {
-    const iy = y0 + A + GAP + textH() + IG, k = Math.max(imgW/pic.width, imgH/pic.height)*p.iz, pw = pic.width*k, ph = pic.height*k;
+    const bw = ls ? sideW : imgW, bh = ls ? sideH : imgH;
+    const bx = ls ? w - M - bw : ix, by = ls ? (h - bh)/2 : y0 + A + GAP + textH() + IG;
+    const k = Math.max(bw/pic.width, bh/pic.height)*p.iz, pw = pic.width*k, ph = pic.height*k;
     g.save(); g.beginPath();
-    g.roundRect ? g.roundRect(ix, iy, imgW, imgH, 28) : g.rect(ix, iy, imgW, imgH);
+    g.roundRect ? g.roundRect(bx, by, bw, bh, 28) : g.rect(bx, by, bw, bh);
     g.clip(); g.imageSmoothingQuality = 'high';
-    g.drawImage(pic, ix - (pw-imgW)*p.ix, iy - (ph-imgH)*p.iy, pw, ph);
+    g.drawImage(pic, bx - (pw-bw)*p.ix, by - (ph-bh)*p.iy, pw, ph);
     g.restore();
   }
+  return !over;
 }
 
 /* ---------- imagens anexadas ---------- */
@@ -432,20 +460,42 @@ function loadPhoto(src) {
 }
 
 /* ---------- imagem ---------- */
-async function blob() {
+// Gera o PNG no formato pedido sem mudar o formato do post aberto.
+async function blob(fmt = post().fmt) {
   if (post().img) await loadPicture(post().img);
+  const fits = draw(fmt), made = new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('sem imagem')), 'image/png'));
   draw();
-  return new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('sem imagem')), 'image/png'));
+  if (!fits) toast('O texto não coube inteiro neste formato.');
+  return made;
 }
-const fname = () => `post-${new Date().toLocaleDateString('sv')}-${post().id.slice(-4)}.png`;
-async function show() { if (post().img) await loadPicture(post().img); draw(); $('out').src = cv.toDataURL('image/png'); if (!$('dlg').open) $('dlg').showModal(); }
-async function download() {
+const fname = (fmt = post().fmt) => `feedora-${NAMES[fmt].toLowerCase().replace(' ', '-')}-${new Date().toLocaleDateString('sv')}-${post().id.slice(-4)}.png`;
+let shown = 'sq';
+async function show(fmt = post().fmt) {
+  if (post().img) await loadPicture(post().img);
+  shown = fmt; draw(fmt); $('out').src = cv.toDataURL('image/png'); draw();
+  if ($('save').open) $('save').close();
+  if (!$('dlg').open) $('dlg').showModal();
+}
+const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+async function download(fmt = post().fmt) {
   try {
-    const b = await blob();
-    if (window.claude) { if (downloads) await downloads.save({filename: fname(), data: b}); else show(); return; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname(); a.click();
+    const b = await blob(fmt), name = fname(fmt);
+    if (window.claude) { if (downloads) await downloads.save({filename: name, data: b}); else show(fmt); return; }
+    // No iPhone, só o menu de compartilhar leva a imagem para o app Fotos.
+    const f = new File([b], name, {type:'image/png'});
+    if (iOS && navigator.canShare?.({files:[f]})) return await navigator.share({files:[f]});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  } catch { show(); }
+  } catch (e) { if (e.name !== 'AbortError') show(fmt); }
+}
+async function choose() {
+  if (post().img) await loadPicture(post().img);
+  document.querySelectorAll('#save [data-f]').forEach(b => {
+    const f = b.dataset.f, c = b.querySelector('canvas'), [w,h] = SIZES[f], k = 192/Math.max(w,h);
+    draw(f); c.width = w*k; c.height = h*k;
+    const q = c.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(cv, 0, 0, c.width, c.height);
+  });
+  draw(); $('save').showModal();
 }
 async function share() {
   if (window.claude) return show();
@@ -482,6 +532,12 @@ $('bold').onclick = () => {
   if (!document.execCommand('insertText', false, r)) t.setRangeText(r, a, b, 'end');
   t.setSelectionRange(a, a + r.length); post().txt = t.value; changed();
 };
+$('clear').onclick = () => {
+  const p = post(), old = p.txt; if (!old) return $('txt').focus();
+  const set = v => { p.txt = v; if (post() === p) $('txt').value = v; changed(); };
+  set(''); $('txt').focus();
+  toast('Texto apagado', () => set(old));
+};
 $('just').onclick = () => { post().just = !post().just; marks(); changed(); };
 $('nome').oninput = e => { S.me.nome = e.target.value; changed(); };
 $('user').oninput = e => { S.me.user = e.target.value.trim().replace(/^@+/, ''); changed(); };
@@ -513,7 +569,10 @@ $('noimg').onclick = () => {
 };
 for (const k of ['iz','ix','iy']) $(k).oninput = e => { post()[k] = +e.target.value; changed(); };
 $('novo').onclick = () => { const p = newPost('', post()); S.posts.unshift(p); S.cur = p.id; sync(); changed(); tab('texto'); $('txt').focus(); };
-$('dl').onclick = $('dl2').onclick = download;
+$('dl').onclick = choose;
+$('dl2').onclick = () => download(shown);
+document.querySelectorAll('#save [data-f]').forEach(b => b.onclick = async () => { await download(b.dataset.f); if ($('save').open) $('save').close(); });
+$('nosave').onclick = () => $('save').close();
 $('go').onclick = share;
 $('close').onclick = () => $('dlg').close();
 
@@ -536,13 +595,13 @@ $('now').onclick = async () => { const e = install; install = null; $('now').hid
 /* ---------- atualização ---------- */
 // Ao abrir ou voltar ao app, compara a data da página aberta com a do site e recarrega se houver versão nova.
 async function update() {
-  if (window.claude || !location.protocol.startsWith('http') || $('dlg').open) return;
+  if (window.claude || !location.protocol.startsWith('http') || $('dlg').open || $('save').open) return;
   try {
     const r = await fetch(location.pathname, {method:'HEAD', cache:'no-store'});
     const live = Date.parse(r.headers.get('last-modified'));
     if (!r.ok || !(live > Date.parse(document.lastModified)) || sessionStorage.getItem('feedora.versao') === String(live)) return;
     await fetch(location.pathname, {cache:'reload'});
-    if ($('dlg').open || (saveT && !write())) return;
+    if ($('dlg').open || $('save').open || (saveT && !write())) return;
     sessionStorage.setItem('feedora.versao', live);
     location.reload();
   } catch {}
@@ -566,6 +625,7 @@ function start(d) {
   update();
 }
 if (window.claude) { $('go').textContent = 'Gerar imagem'; $('sobre').hidden = true; }
+$('iosnote').hidden = !iOS || !!window.claude;
 window.claude?.use?.('downloads').then(d => { downloads = d; }, () => {});
 window.claude?.hot?.snapshot?.(() => S);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);

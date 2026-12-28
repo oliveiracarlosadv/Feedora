@@ -36,7 +36,7 @@ O Feedora faz só isso, e faz rápido: você configura o perfil uma vez e, daí 
 | **Texto** | Escreva, edite e destaque trechos em negrito e justifique o texto. A letra se ajusta para caber na imagem. |
 | **Imagem** | Anexe uma foto abaixo do texto, em faixa retangular ou inteira, sem cortes. |
 | **Cores** | 12 cores de fundo prontas ou qualquer outra. A cor da letra muda sozinha para continuar legível. |
-| **Formatos** | Quadrado, feed 4:5 e story. |
+| **Formatos do Instagram** | Salve o mesmo post como feed retrato, feed paisagem, story ou feed quadrado. |
 | **Perfil** | Nome, usuário, foto com zoom e posição, e selo opcional. |
 | **Posts salvos** | Reabra, edite, duplique ou exclua quando quiser. |
 
@@ -46,7 +46,7 @@ O Feedora faz só isso, e faz rápido: você configura o perfil uma vez e, daí 
 2. Em **Perfil**, coloque sua foto, seu nome e seu usuário.
 3. Em **Texto**, escreva a frase. Para negrito, use o botão ou escreva `*entre asteriscos*`.
 4. Em **Visual**, escolha a cor, o formato e a posição.
-5. Toque em **Postar** para compartilhar ou em **Baixar** para salvar a imagem.
+5. Toque em **Postar** para compartilhar ou em **Salvar** para escolher o tamanho: feed retrato, feed paisagem, story ou quadrado.
 
 Na primeira visita, uma tela de boas-vindas ensina a salvar o Feedora como aplicativo no iPhone e no Android. Para rever, use **Perfil → Salvar o Feedora no celular**.
 

@@ -16,6 +16,7 @@
 - Para negrito, selecione um trecho e toque em **Negrito**. Sem seleção, o botão age na palavra em que está o cursor. Toque de novo para desfazer.
 - Você também pode escrever `*entre asteriscos*`. Os asteriscos não aparecem na imagem.
 - **Justificar texto** alinha a frase nas duas margens. A última linha de cada parágrafo fica à esquerda. Toque de novo para desligar.
+- **Limpar texto** apaga a frase e mantém imagem, cor e formato. O botão **Desfazer** aparece por 5 segundos.
 - **Tamanho da letra** define o tamanho máximo. Se o texto não couber, a letra diminui sozinha.
 - Se nem assim couber, aparece um aviso para encurtar o texto.
 
@@ -24,7 +25,7 @@
 - Na aba **Texto**, toque em **Anexar imagem**. Ela aparece abaixo do texto, uma por post.
 - **Retangular** é uma faixa na largura do texto. **Quadrada (inteira)** mostra a foto inteira, sem cortes, no maior tamanho que couber. A moldura segue a proporção da foto: uma foto quadrada fica quadrada.
 - Ajuste o zoom e a posição para enquadrar. No modo inteiro, a foto só é cortada se você aumentar o zoom.
-- O tamanho se adapta ao espaço livre. Para a imagem aparecer maior, encurte o texto ou use **Feed 4:5** ou **Story**.
+- O tamanho se adapta ao espaço livre. Para a imagem aparecer maior, encurte o texto ou use **Retrato** ou **Story**.
 - O post também pode ter só a imagem, sem texto.
 
 ### Visual
@@ -36,8 +37,11 @@
 | Formato | Tamanho em pixels |
 |---|---|
 | Quadrado | 1080 × 1080 |
-| Feed 4:5 | 1080 × 1350 |
+| Retrato (feed 4:5) | 1080 × 1350 |
+| Paisagem (feed 1,91:1) | 1080 × 566 |
 | Story | 1080 × 1920 |
+
+Na paisagem, a imagem anexada fica ao lado do texto.
 
 No story, o conteúdo fica longe das bordas de cima e de baixo, onde o aplicativo costuma mostrar botões.
 
@@ -53,10 +57,11 @@ O perfil vale para todos os posts, inclusive os já salvos.
 
 Tudo é salvo automaticamente. Na aba **Posts** você cria, reabre, duplica e exclui. Após excluir, o botão **Desfazer** aparece por 5 segundos.
 
-### Postar e baixar
+### Postar e salvar
 
-- **Postar** abre o menu de compartilhar do celular com a imagem. Se o navegador não permitir, a imagem aparece na tela para você segurar o dedo e salvar.
-- **Baixar** salva a imagem em PNG.
+- **Postar** usa o formato escolhido em **Visual** e abre o menu de compartilhar do celular com a imagem. Se o navegador não permitir, a imagem aparece na tela para você segurar o dedo e salvar.
+- **Salvar** mostra o post em quatro tamanhos do Instagram: feed retrato, feed paisagem, story e feed quadrado. Toque em um para salvar o PNG. O formato do post aberto não muda.
+- No iPhone, **Salvar** abre o menu de compartilhar: toque em **Salvar Imagem** para guardar em Fotos.
 
 ### Salvar como aplicativo
 
