@@ -22,7 +22,7 @@
 ### Imagem anexada
 
 - Na aba **Texto**, toque em **Anexar imagem**. Ela aparece abaixo do texto, uma por post.
-- Escolha **Retangular**, que ocupa toda a largura, ou **Quadrada**.
+- **Retangular** é uma faixa na largura do texto. **Quadrada** preenche a área do post: ocupa toda a largura e cresce até ficar quadrada, conforme o espaço que o texto deixa.
 - Ajuste o zoom e a posição para enquadrar.
 - O tamanho se adapta ao espaço livre. Para a imagem aparecer maior, encurte o texto ou use **Feed 4:5** ou **Story**.
 - O post também pode ter só a imagem, sem texto.

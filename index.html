@@ -126,7 +126,7 @@ dialog .row button{flex:1}
    <label for="iz">Zoom da imagem</label><input type="range" id="iz" min="1" max="3" step="0.02">
    <label for="ix">Mover imagem na horizontal</label><input type="range" id="ix" min="0" max="1" step="0.01">
    <label for="iy">Mover imagem na vertical</label><input type="range" id="iy" min="0" max="1" step="0.01">
-   <small>Para a imagem aparecer maior, use Feed 4:5 ou Story na aba Visual.</small>
+   <small>Quadrada preenche a área do post. Para aparecer ainda maior, use Feed 4:5 ou Story na aba Visual.</small>
   </div>
   <div><label for="size">Tamanho da letra</label><input type="range" id="size" min="36" max="160" step="2"></div>
  </section>
@@ -265,7 +265,9 @@ function badge(x, y, R, fill, tick) {
   g.beginPath(); g.moveTo(x-R*.34, y+R*.03); g.lineTo(x-R*.09, y+R*.28); g.lineTo(x+R*.36, y-R*.24); g.stroke();
 }
 function draw() {
-  const p = post(), me = S.me, [w,h] = SIZES[p.fmt], M = 88, W = w - M*2, A = 198, pic = picture(p), GAP = pic ? 48 : 92;
+  const p = post(), me = S.me, [w,h] = SIZES[p.fmt], pic = picture(p);
+  // A imagem quadrada preenche a área do post: margens e cabeçalho ficam menores para ela crescer.
+  const fill = pic && p.shape === 'qua', M = fill ? 56 : 88, W = w - M*2, A = fill ? 150 : 198, Z = A/198, GAP = fill ? 32 : pic ? 48 : 92;
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   const ink = isDark(p.bg) ? '#ffffff' : '#0a0a0a';
   const top = p.fmt === 'st' ? 250 : M, bottom = p.fmt === 'st' ? 300 : M;
@@ -273,11 +275,11 @@ function draw() {
 
   const room = h - top - bottom - A - GAP, paras = parse(p.txt);
   let size = +p.size, L = layout(paras, size, W, p.just);
-  const hasText = !!p.txt.trim(), IG = pic && hasText ? 40 : 0;
+  const hasText = !!p.txt.trim(), IG = pic && hasText ? (fill ? 28 : 40) : 0;
   const textH = () => hasText ? L.lines.length*size*1.3 : 0;
   // Com imagem, a letra diminui para dar espaço a ela; só depois a imagem encolhe até o mínimo.
-  const full = p.shape === 'qua' ? W : W*9/16;
-  const steps = pic ? [[Math.min(full, room*(p.shape === 'qua' ? .64 : .55)), 48], [240, 30]] : [[0, 30]];
+  const full = fill ? W : W*9/16;
+  const steps = pic ? [[Math.min(full, room*(fill ? .78 : .55)), 48], [240, 30]] : [[0, 30]];
   let need = 0;
   for (const [min, smallest] of steps) {
     need = min + IG;
@@ -286,7 +288,7 @@ function draw() {
   }
   const lh = size*1.3, over = textH() + need > room + .5;
   $('warn').hidden = !over;
-  const imgH = pic ? Math.min(full, Math.max(240, room - textH() - IG)) : 0, imgW = p.shape === 'qua' ? imgH : W;
+  const imgH = pic ? Math.min(full, Math.max(240, room - textH() - IG)) : 0, imgW = W;
   const y0 = p.pos === 'mid' && !over ? top + (room - textH() - IG - imgH)/2 : top;
 
   // foto
@@ -298,22 +300,22 @@ function draw() {
     g.drawImage(photo, M - (pw-A)*me.px, y0 - (ph-A)*me.py, pw, ph);
   } else {
     g.globalAlpha = .16; g.fillStyle = ink; g.fillRect(M, y0, A, A);
-    g.globalAlpha = .5; g.beginPath(); g.arc(cx, cy-22, 38, 0, 7); g.fill();
-    g.beginPath(); g.ellipse(cx, cy+92, 72, 62, 0, 0, 7); g.fill();
+    g.globalAlpha = .5; g.beginPath(); g.arc(cx, cy-22*Z, 38*Z, 0, 7); g.fill();
+    g.beginPath(); g.ellipse(cx, cy+92*Z, 72*Z, 62*Z, 0, 0, 7); g.fill();
   }
   g.restore();
 
   // nome, selo e usuário
-  const x = M + A + 22, seal = me.selo ? 70 : 0, maxN = w - M - x - seal;
-  let ns = 62; g.font = font(600, ns);
+  const x = M + A + 22*Z, seal = me.selo ? 70*Z : 0, maxN = w - M - x - seal;
+  let ns = Math.round(62*Z); g.font = font(600, ns);
   while (g.measureText(me.nome).width > maxN && ns > 24) g.font = font(600, --ns);
   const nw = Math.min(g.measureText(me.nome).width, maxN);
-  g.textBaseline = 'alphabetic'; g.fillStyle = ink; g.fillText(me.nome, x, y0+85, maxN);
-  if (me.selo) badge(x + nw + 42, y0+85-ns*.34, 27, nearBlue(p.bg) ? '#ffffff' : BLUE, nearBlue(p.bg) ? p.bg : '#ffffff');
+  g.textBaseline = 'alphabetic'; g.fillStyle = ink; g.fillText(me.nome, x, y0+85*Z, maxN);
+  if (me.selo) badge(x + nw + 42*Z, y0+85*Z-ns*.34, 27*Z, nearBlue(p.bg) ? '#ffffff' : BLUE, nearBlue(p.bg) ? p.bg : '#ffffff');
   const at = me.user ? '@' + me.user : '';
-  let us = 46; g.font = font(400, us);
+  let us = Math.round(46*Z); g.font = font(400, us);
   while (g.measureText(at).width > w-M-x && us > 20) g.font = font(400, --us);
-  g.fillStyle = ink; g.globalAlpha = .66; g.fillText(at, x, y0+150, w-M-x); g.globalAlpha = 1;
+  g.fillStyle = ink; g.globalAlpha = .66; g.fillText(at, x, y0+150*Z, w-M-x); g.globalAlpha = 1;
 
   // texto
   const ty = y0 + A + GAP + size;
