@@ -39,7 +39,7 @@ h1{margin:0;font-size:22px;font-weight:800;line-height:1}
 section{display:grid;gap:18px}
 label,.lab{display:block;font-weight:600;margin-bottom:6px}
 textarea,input[type=text]{width:100%;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-textarea{min-height:128px;resize:vertical;display:block;line-height:1.4}
+textarea{min-height:98px;resize:vertical;display:block;line-height:1.4}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .seg{display:flex;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:3px}
 .seg button{flex:1 1 auto;border:0;background:none;border-radius:9px;padding:0 6px;font-size:15px;color:var(--soft)}
@@ -123,6 +123,7 @@ dialog .row button{flex:1}
    <label for="txt">Texto do post</label>
    <textarea id="txt" placeholder="Escreva sua frase"></textarea>
   </div>
+  <div><span class="lab">Formato</span><div class="seg" data-k="fmt" role="group" aria-label="Formato do post"><button data-v="sq">Quadrado</button><button data-v="pt">Retrato</button><button data-v="ls">Paisagem</button><button data-v="st">Story</button></div></div>
   <div class="row" id="fmtbar">
    <button id="bold"><b>Negrito</b></button>
    <button id="just" aria-pressed="false">Justificar texto</button>
@@ -136,7 +137,7 @@ dialog .row button{flex:1}
    <label for="iz">Zoom da imagem</label><input type="range" id="iz" min="1" max="3" step="0.02">
    <label for="ix">Mover imagem na horizontal</label><input type="range" id="ix" min="0" max="1" step="0.01">
    <label for="iy">Mover imagem na vertical</label><input type="range" id="iy" min="0" max="1" step="0.01">
-   <small>Retangular corta a foto em uma faixa. Quadrada mostra a foto inteira, sem cortes. Para aparecer maior, use Retrato ou Story na aba Visual.</small>
+   <small>Retangular corta a foto em uma faixa. Quadrada mostra a foto inteira, sem cortes. Para aparecer maior, use o formato Retrato ou Story.</small>
   </div>
   <div><label for="size">Tamanho da letra</label><input type="range" id="size" min="36" max="160" step="2"></div>
  </section>
@@ -144,7 +145,6 @@ dialog .row button{flex:1}
  <section id="p-visual" role="tabpanel" aria-labelledby="t-visual" hidden>
   <div><span class="lab">Cor do fundo</span><div id="sw"></div></div>
   <div class="row"><input type="color" id="bg"><label for="bg" style="margin:0">Outra cor</label></div>
-  <div><span class="lab">Formato</span><div class="seg" data-k="fmt"><button data-v="sq">Quadrado</button><button data-v="pt">Retrato</button><button data-v="ls">Paisagem</button><button data-v="st">Story</button></div></div>
   <div><span class="lab">Posição</span><div class="seg" data-k="pos"><button data-v="top">Topo</button><button data-v="mid">Centro</button></div></div>
  </section>
 

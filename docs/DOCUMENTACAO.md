@@ -20,6 +20,21 @@
 - **Tamanho da letra** define o tamanho máximo. Se o texto não couber, a letra diminui sozinha.
 - Se nem assim couber, aparece um aviso para encurtar o texto.
 
+### Formato
+
+Fica logo abaixo da caixa de texto.
+
+| Formato | Tamanho em pixels |
+|---|---|
+| Quadrado | 1080 × 1080 |
+| Retrato (feed 4:5) | 1080 × 1350 |
+| Paisagem (feed 1,91:1) | 1080 × 566 |
+| Story | 1080 × 1920 |
+
+Na paisagem, a imagem anexada fica ao lado do texto.
+
+No story, o conteúdo fica longe das bordas de cima e de baixo, onde o aplicativo costuma mostrar botões.
+
 ### Imagem anexada
 
 - Na aba **Texto**, toque em **Anexar imagem**. Ela aparece abaixo do texto, uma por post.
@@ -32,18 +47,6 @@
 
 - **Cor do fundo:** 12 cores prontas, ou **Outra cor** para escolher livremente. A letra fica clara ou escura conforme o fundo.
 - **Posição:** conteúdo no topo ou no centro da imagem.
-- **Formato:**
-
-| Formato | Tamanho em pixels |
-|---|---|
-| Quadrado | 1080 × 1080 |
-| Retrato (feed 4:5) | 1080 × 1350 |
-| Paisagem (feed 1,91:1) | 1080 × 566 |
-| Story | 1080 × 1920 |
-
-Na paisagem, a imagem anexada fica ao lado do texto.
-
-No story, o conteúdo fica longe das bordas de cima e de baixo, onde o aplicativo costuma mostrar botões.
 
 ### Perfil
 
@@ -59,7 +62,7 @@ Tudo é salvo automaticamente. Na aba **Posts** você cria, reabre, duplica e ex
 
 ### Postar e salvar
 
-- **Postar** usa o formato escolhido em **Visual** e abre o menu de compartilhar do celular com a imagem. Se o navegador não permitir, a imagem aparece na tela para você segurar o dedo e salvar.
+- **Postar** usa o formato escolhido na aba **Texto** e abre o menu de compartilhar do celular com a imagem. Se o navegador não permitir, a imagem aparece na tela para você segurar o dedo e salvar.
 - **Salvar** mostra o post em quatro tamanhos do Instagram: feed retrato, feed paisagem, story e feed quadrado. Toque em um para salvar o PNG. O formato do post aberto não muda.
 - No iPhone, **Salvar** abre o menu de compartilhar: toque em **Salvar Imagem** para guardar em Fotos.
 

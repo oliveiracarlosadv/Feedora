@@ -44,8 +44,8 @@ O Feedora faz só isso, e faz rápido: você configura o perfil uma vez e, daí 
 
 1. Abra o [Feedora](https://oliveiracarlosadv.github.io/Feedora/) no celular.
 2. Em **Perfil**, coloque sua foto, seu nome e seu usuário.
-3. Em **Texto**, escreva a frase. Para negrito, use o botão ou escreva `*entre asteriscos*`.
-4. Em **Visual**, escolha a cor, o formato e a posição.
+3. Em **Texto**, escreva a frase e escolha o formato. Para negrito, use o botão ou escreva `*entre asteriscos*`.
+4. Em **Visual**, escolha a cor e a posição.
 5. Toque em **Postar** para compartilhar ou em **Salvar** para escolher o tamanho: feed retrato, feed paisagem, story ou quadrado.
 
 Na primeira visita, uma tela de boas-vindas ensina a salvar o Feedora como aplicativo no iPhone e no Android. Para rever, use **Perfil → Salvar o Feedora no celular**.
